@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI가 전기를 이만큼 먹는다고? — 데이터센터 전용 가스발전소 130곳·191GW | AI 인프라 노트</title>
+  <meta name="description" content="미국에서 데이터센터 전용 가스발전소 계획이 약 7개월 만에 74곳에서 130곳으로 늘었다. 191GW의 의미, behind-the-meter를 택한 이유, 킬비 사례, 배출·허가 리스크와 내 뷰를 정리한다.">
+  <link rel="canonical" href="https://saladentjh.github.io/ai-infra-note/posts/001-us-datacenter-gas-plants.html">
+  <meta property="og:title" content="AI가 전기를 이만큼 먹는다고? — 데이터센터 전용 가스발전소 130곳·191GW">
+  <meta property="og:description" content="계획 74곳→130곳, 191GW. AI 전력병목의 숫자와 조건을 뜯어본다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saladentjh.github.io/ai-infra-note/posts/001-us-datacenter-gas-plants.html">
+  <meta property="og:image" content="https://saladentjh.github.io/ai-infra-note/assets/images/001/cover.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark">⚡</span>
+        <span>AI 인프라 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../">홈</a>
+        <a href="../#posts">글</a>
+        <a href="../about.html">소개</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">인스타</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="article">
+      <div class="breadcrumb"><a href="../">AI 인프라 노트</a> / 전력·에너지</div>
+
+      <header class="article-header">
+        <div class="meta">2026.12.18 · 전력·에너지 · 읽는 시간 약 7분</div>
+        <h1>AI가 전기를 이만큼 먹는다고? — 데이터센터 전용 가스발전소 130곳·191GW</h1>
+        <p class="dek">미국에서 데이터센터에 전기를 직접 공급할 가스발전소 계획이 약 7개월 만에 76% 늘었다. 숫자는 인상적이지만, 계획과 실제 건설 사이에는 여전히 큰 간극이 있다.</p>
+      </header>
+
+      <article class="article-body">
+        <figure>
+          <img src="../assets/images/001/cover.jpg" alt="AI 데이터센터 옆에 붙은 가스발전소의 야경. 191GW라는 숫자가 크게 적혀 있다." width="1080" height="1350">
+          <figcaption>미국 데이터센터 전용 가스발전소 계획은 2026년 11월 기준 130곳, 최대 191GW로 집계됐다. (EIP, 2026.12.16)</figcaption>
+        </figure>
+
+        <p>AI의 다음 병목은 GPU만이 아니라 전기라는 말이 현실 숫자로 나오고 있다. 환경단체 Environmental Integrity Project(EIP)가 2026년 12월 16일 공개한 보고서에 따르면, 미국에서 데이터센터에 전기를 직접 공급하기 위한 가스발전소 계획은 2026년 11월 16일 기준 <strong>130곳</strong>, 합산 설비용량 <strong>191GW</strong>로 집계됐다.</p>
+
+        <p>2026년 4월 30일 집계(74곳·143GW)와 비교하면 약 7개월 만에 발전소 수는 76%, 설비용량은 33% 늘었다. EIP는 허가 신청서, 회사 발표, 공개 서류 등을 바탕으로 이 숫자를 셌다. 여기엔 새 발전소뿐 아니라 기존 발전소 부지에 데이터센터 전용 설비를 추가하는 계획도 포함된다.</p>
+
+        <h2>숫자로 보는 급증</h2>
+
+        <table>
+          <thead>
+            <tr><th>구분</th><th>2026.4.30</th><th>2026.11.16</th><th>변화</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>제안된 발전소</td><td>74곳</td><td>130곳</td><td>+56곳 (+76%)</td></tr>
+            <tr><td>합산 설비용량</td><td>143GW</td><td>191GW</td><td>+48GW (+33%)</td></tr>
+            <tr><td>최대 연간 배출 추정</td><td>601백만 톤</td><td>784백만 톤</td><td>+183백만 톤 (+31%)</td></tr>
+          </tbody>
+        </table>
+
+        <p>191GW는 <strong>1억 6,700만 가구가 1년간 쓸 수 있는 전력</strong> 규모다. 미국 전체 가구 수보다 많은 숫자다. 여기서 중요한 건 191GW가 ‘현재 가동 중’이 아니라 ‘계획된 용량’이라는 점이다.</p>
+
+        <p>지역별로는 텍사스가 53곳으로 가장 많고, 유타 13곳, 오하이오 12곳, 펜실베이니아 11곳이 뒤를 이었다. EIP는 텍사스의 퍼미안 분지, 애팔래치아의 마셀러스·유티카 셰일 지역처럼 가스 생산과 인프라가 몰린 곳에 계획이 집중됐다고 분석했다.</p>
+
+        <figure>
+          <img src="../assets/images/001/growth.jpg" alt="7개월 만에 76% 늘었다는 제목과 74곳·143GW에서 130곳·191GW로 늘어난 수치를 정리한 카드" width="1080" height="1350">
+          <figcaption>계획 발전소는 74곳에서 130곳으로, 설비용량은 143GW에서 191GW로 늘었다.</figcaption>
+        </figure>
+
+        <h2>왜 공공 전력망을 건너뛰나</h2>
+
+        <p>이 발전소들의 공통점은 ‘behind-the-meter’ 방식이라는 점이다. 공공 전력망을 거치지 않고 데이터센터 옆에 발전설비를 직접 붙여 전기를 공급한다. 이유는 단순하다.</p>
+
+        <ul>
+          <li>AI 데이터센터는 24시간 안정적인 전력이 필요하다.</li>
+          <li>기존 전력망에 새 부하를 연결하려면 송전·변전 설비 증설과 계통 연결 대기가 길게는 수년 걸린다.</li>
+          <li>그래서 발전소를 데이터센터 부지 안이나 바로 옆에 두고, 계통 연결을 기다리지 않고 먼저 가동하는 길을 택한다.</li>
+        </ul>
+
+        <p>속도가 생명인 AI 경쟁에서는 “전기를 언제 받느냐”가 “얼마에 받느냐”보다 중요해질 수 있다. 다만 이 방식은 전력망의 공공 인프라를 덜 거치기 때문에, 발전소 별도 허가와 배출 규제, 지역 주민과의 마찰을 데이터센터 사업자가 직접 떠안게 된다.</p>
+
+        <figure>
+          <img src="../assets/images/001/behind-the-meter.jpg" alt="데이터센터 옆에 가스발전소를 붙인 전력망 건너뛰기 이유를 설명하는 카드" width="1080" height="1350">
+          <figcaption>behind-the-meter: 전력망 연결을 기다리는 대신 발전소를 데이터센터 옆에 직접 붙인다.</figcaption>
+        </figure>
+
+        <h2>대표 사례: 셰브런 × 마이크로소프트 ‘킬비’</h2>
+
+        <p>잘 알려진 프로젝트는 셰브런과 마이크로소프트의 ‘킬비(Kilby)’다. 셰브런 자회사 Energy Forge One이 텍사스 리브스 카운티(페코스 일대)에서 마이크로소프트에 20년간 전력을 공급하는 계약으로, 설비용량은 약 2.67GW다.</p>
+
+        <p>발전 설비는 GE Vernova의 대형 가스터빈과 캐터필러 산하 Solar Turbines 장비를 활용할 계획이다. 2026년 12월 16일에는 텍사스 환경위원회(TCEQ) 대기허가가 승인됐고, 최종 투자결정(FID)은 2026년 말을 목표로 하고 있다. 첫 전력 공급 시점은 2028년이 목표다.</p>
+
+        <p>이 사례가 보여주는 건 두 가지다. 첫째, 빅테크가 전력 확보를 위해 발전·연료 공급망까지 직접 계약하는 단계로 들어섰다. 둘째, 데이터센터 전력은 ‘전력회사가 알아서 해주는 일’이 아니라 별도 발전소의 허가와 건설 일정에 종속되는 프로젝트가 됐다.</p>
+
+        <h2>빛과 그림자: 784백만 톤, 그리고 83%</h2>
+
+        <p>계획된 발전소가 모두 가동하면 연간 최대 <strong>7억 8,400만 톤(784백만 톤) CO2e</strong>를 배출할 수 있다. 이는 독일이나 캐나다가 2024년에 배출한 온실가스보다 많은 규모다. EIP 추정치다.</p>
+
+        <p>이 숫자는 상한에 가깝다. 허가 신청서가 보통 24시간 가동을 전제로 작성되는 경우가 많기 때문이다. 실제 배출은 얼마나 많은 발전소가 지어지고, 어느 정도 가동률을 기록하느냐에 따라 달라진다.</p>
+
+        <p>기술 구성도 눈에 띈다. 발전 설비를 확인할 수 있는 111곳 중 92곳(83%)이 단순사이클 가스터빈이나 내연기관 등 상대적으로 효율이 낮은 방식을 계획했다. 신규 가스터빈 납기가 길어지면서 중고·개조 터빈이나 항공용 파생 엔진을 활용하는 사례도 늘고 있다.</p>
+
+        <figure>
+          <img src="../assets/images/001/emissions.jpg" alt="784백만 톤 CO2e, 83% 효율 낮은 방식, 74% stuck을 정리한 카드" width="1080" height="1350">
+          <figcaption>계획이 전부 지어지면 연 최대 784백만 톤 CO2e. 다만 추적 중인 대형 데이터센터의 온사이트 가스발전 74%는 ‘stuck’ 상태다.</figcaption>
+        </figure>
+
+        <h2>계획 ≠ 건설: 74%는 ‘stuck’</h2>
+
+        <p>가장 중요한 단서는 ‘130곳’이 완공 약속이 아니라는 점이다. Axios가 리스크 분석회사 Occam Edge 추적 결과를 인용한 바에 따르면, 온사이트 가스발전을 계획한 대형 데이터센터 프로젝트의 <strong>74%가 ‘stuck’</strong> 상태다. 허가가 열려 있거나 정부 보류, 법적 이의에 걸려 목표 일정에 진척이 없는 경우를 합친 것이다. 전력망에 연결하는 프로젝트의 stuck 비율은 43%로 상대적으로 낮았다.</p>
+
+        <p>Occam Edge는 500MW 데이터센터가 한 달 지연될 때 미뤄지는 매출을 약 3억 3,800만 달러로 추산했다. 허가·건설 지연이 곧 현금흐름 지연으로 이어지는 구조다. EIP도 130곳이 모두 지어지지는 않을 것이며, 실제 건설과 가동은 허가·금융·지역 반발에 달려 있다고 본다.</p>
+
+        <h2>내 뷰: 계획의 숫자보다 ‘착공과 가동’을 봐야 한다</h2>
+
+        <p>이 보고서에서 가장 중요한 숫자는 191GW가 아니라 74%다. AI 전력 테마는 수요가 얼마나 큰지보다, 그 수요가 실제 발전소의 착공과 전력 판매로 바뀌는지가 수익의 시점을 결정한다.</p>
+
+        <p>내가 보는 핵심은 세 가지다.</p>
+
+        <ol>
+          <li><strong>수혜의 중심은 ‘전기를 만들고 보내는 병목’으로 이동한다.</strong> 가스터빈, 파이프라인, 발전 EPC, 계통 설비처럼 데이터센터 전력 확보에 직접 필요한 설비와 서비스가 먼저 주문을 받는다.</li>
+          <li><strong>납기와 리드타임이 곧 협상력이다.</strong> 신규 가스터빈 공급이 병목이 되면서 중고·개조 터빈, 항공 파생 엔진까지 동원되는 것은 장비 사이클이 길어졌다는 신호다.</li>
+          <li><strong>계획 단계의 기대를 과대평가하지 말아야 한다.</strong> 74%가 stuck이라는 건 ‘수요가 없다’가 아니라 ‘허가·지역 반발·자금 조달이 병목’이라는 뜻이다. 전력 요금과 환경 규제가 다음 변수다.</li>
+        </ol>
+
+        <p>결국 이 테마는 ‘AI는 전기를 많이 먹는다’는 한 줄로 끝나지 않는다. 얼마나 많은 발전소가 실제로 지어지고, 몇 년 뒤에 어떤 연료·비용으로 전기를 공급하는지가 다음 질문이다. 다음 편에서는 2027년 완판이 예고된 메모리(HBM) 병목으로 이어가겠다.</p>
+
+        <div class="callout">
+          <p><strong>이 글의 카드뉴스</strong>는 인스타그램 <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener" style="color: var(--orange-soft);">@ai.infra.note</a>에서도 볼 수 있습니다. 저장해 두고 다음 편과 같이 보세요.</p>
+        </div>
+
+        <h2>출처</h2>
+        <ul class="source-list">
+          <li>Environmental Integrity Project, 2026-12-16 보고서 및 Axios/Reuters 보도</li>
+          <li><a href="https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany" target="_blank" rel="noopener">The Guardian, “New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount” (2026-12-16)</a></li>
+          <li><a href="https://www.compressortech2.com/news/us-gas-fired-power-projects-proposed-for-data-centers-climb-to-130/8139588.article" target="_blank" rel="noopener">CompressorTECH², “U.S. gas-fired power projects proposed for data centers climb to 130” (2026-12-16)</a></li>
+          <li><a href="https://www.cbc.ca/news/science/us-data-centre-pollution-9.7465322" target="_blank" rel="noopener">CBC/Reuters, “Planned U.S. data centres are expected to spew more CO2 than all of Canada” (2026-12-17)</a></li>
+          <li><a href="https://chevroncorp.gcs-web.com/news-releases/news-release-details/chevron-signs-20-year-power-agreement-microsoft-west-texas-data" target="_blank" rel="noopener">Chevron, “Chevron Signs 20-Year Power Agreement with Microsoft for West Texas Data Center” (2026-06-22)</a></li>
+          <li><a href="https://permitquant.com/news/chevron-2-67-gw-microsoft-data-center-power-plant-wins-texas-air-permits/" target="_blank" rel="noopener">PermitQuant, “Chevron 2.67 GW Microsoft data center power plant wins Texas air permits” (2026-12-17)</a></li>
+          <li>Axios, “The AI gas buildout is very large and very speculative” (2026-12-16) — Occam Edge ‘stuck’ 자료 인용</li>
+        </ul>
+
+        <div class="disclaimer">
+          <strong>면책:</strong> 이 글은 정보 제공과 개인 공부의 목적으로 작성됐으며, 특정 종목이나 상품의 매수·매도를 권유하지 않습니다. 수치는 2026년 12월 16~17일 공개된 EIP 보고서와 언론 보도를 기준으로 하며, 계획·추정치는 실제 건설·가동·배출과 달라질 수 있습니다.
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 AI 인프라 노트 · 정보 제공 목적이며 투자 권유가 아닙니다.</div>
+      <nav aria-label="푸터 메뉴">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">@ai.infra.note</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
