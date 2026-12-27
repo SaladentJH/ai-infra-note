@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9년 뒤 공장까지 완판… AI 칩 기업들은 왜 기판값부터 먼저 낼까? (이비덴 2035년 예약 마감과 삼성전기) | AI 인프라 노트</title>
+  <meta name="description" content="일본 이비덴의 2035년 FC-BGA 생산능력 예약 마감 발언과 반년 만에 1,997억 엔으로 뛴 고객 선수금 구조를 1차 결산서로 분석합니다. 엔비디아 루빈용 삼성전기·대만 증설 타임라인과 실제 리스크까지 정리했습니다.">
+  <link rel="canonical" href="https://saladentjh.github.io/ai-infra-note/posts/010-ibiden-fc-bga-sold-out-2035.html">
+  <link rel="alternate" hreflang="ko" href="https://saladentjh.github.io/ai-infra-note/posts/010-ibiden-fc-bga-sold-out-2035.html">
+  <link rel="alternate" hreflang="en" href="https://saladentjh.github.io/ai-infra-note/posts/010-ibiden-fc-bga-sold-out-2035.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://saladentjh.github.io/ai-infra-note/posts/010-ibiden-fc-bga-sold-out-2035.html">
+  <meta property="og:title" content="9년 뒤 공장까지 완판… AI 칩 기업들은 왜 기판값부터 먼저 낼까? (이비덴 2035년 예약 마감과 삼성전기)">
+  <meta property="og:description" content="2035년 예약 마감이라는 말의 근거는 재무제표의 고객 선수금 +146.7%. 계획과 착공 전 구상을 구분해 읽는 법.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saladentjh.github.io/ai-infra-note/posts/010-ibiden-fc-bga-sold-out-2035.html">
+  <meta property="og:image" content="https://saladentjh.github.io/ai-infra-note/assets/images/issue-010/card1.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark">⚡</span>
+        <span>AI 인프라 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../">홈</a>
+        <a href="../#posts">글</a>
+        <a href="../about.html">소개</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">인스타</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="article">
+      <div class="lang-bar" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <div class="lang-block" data-lang-block="ko" lang="ko">
+        <div class="breadcrumb"><a href="../">AI 인프라 노트</a> / 반도체 · 패키징 · AI 인프라 공급망</div>
+
+        <header class="article-header">
+          <div class="meta">2026.12.27 · 반도체 · 패키징 · 공급망 · 읽는 시간 약 7분</div>
+          <h1>9년 뒤 공장까지 완판… AI 칩 기업들은 왜 기판값부터 먼저 낼까? — 이비덴 2035년 예약 마감과 삼성전기</h1>
+          <p class="dek">12월 22일 카와시마 고지 이비덴 사장은 블룸버그와의 인터뷰에서 “2035년까지 IC 패키지 기판 생산능력이 대부분 예약됐다”고 말했다. 같은 회사의 9월 말 결산서에는 고객 선수금이 반년 만에 147% 늘어 1,997억 엔으로 찍혀 있다. 공장이 서기 전에 돈이 먼저 오는 구조다.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-010/card1.jpg" alt="9년 뒤 공장까지 완판, AI 칩은 왜 기판값부터 먼저 낼까? 이비덴 FC-BGA 기판 표지 카드" width="1080" height="1350">
+            <figcaption>AI 가속기 밑을 받치는 FC-BGA 패키지 기판. 이비덴은 2035년 생산능력까지 대부분 예약됐다고 밝혔다.</figcaption>
+          </figure>
+
+          <p>AI 칩 부족 이야기에서 GPU와 HBM이 늘 앞에 나오지만, 그 둘을 한 덩어리로 받쳐 주는 판이 있다. <strong>FC-BGA(플립칩 볼그리드어레이) 패키지 기판</strong>이다. 칩을 메인보드에 바로 붙이지 않고, 머리카락보다 가는 구리 회로 수십 겹을 쌓은 이 기판에 먼저 얹는 구조다.</p>
+
+          <p>12월 22일(현지 시각) 블룸버그 인터뷰에서 이비덴의 카와시마 고지 사장은 이 기판의 고성능 생산능력이 <strong>2035년까지 대부분 예약됐고, 남은 물량도 2026년 안에 소진될 전망</strong>이라고 말했다. 신규 고객이 <strong>4배 가격</strong>을 제시해도 기존 고객과의 계약을 깨지 않겠다고 했고, 중국 고객이 확보한 물량은 <strong>0건</strong>이라고 못 박았다.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 한눈에 보기</p>
+            <ul>
+              <li><strong>속보 (12/22)</strong> — 이비덴 사장 “2035년까지 고성능 IC 패키지 기판 생산능력 대부분 예약. 4배 가격에도 기존 계약 유지, 중국 고객 0건.”</li>
+              <li><strong>재무제표가 증거</strong> — 고객 선수금이 2026년 3월 말 <strong>809.5억 엔</strong>에서 9월 말 <strong>1,997.5억 엔</strong>으로 반년 만에 <strong>+146.7%</strong>. 같은 기간 설비투자 지출(483억 엔)의 약 <strong>2.5배</strong>.</li>
+              <li><strong>수급 격차</strong> — 이비덴 자체 생산능력은 2030년까지 2배, 시장 수요는 3.5배 전망. 업계 전체 생산능력을 합쳐도 2030년 수요의 절반 수준이다.</li>
+              <li><strong>증설 속도전</strong> — 삼성전기는 12월 18일 세종사업장에서 엔비디아 차세대 <strong>루빈(Rubin)</strong>용 FC-BGA 샘플 투입식. 2027년 하반기 양산, 2029년 본격화. 대만 킨서스·유니마이크론은 2028년 풀가동 목표.</li>
+              <li><strong>아직 ‘구상’인 것</strong> — 이비덴의 2조 엔·신규 4개 동 계획은 착공 전이다. 오노시 부지도 11월 30일 기본합의만 맺었다.</li>
+            </ul>
+          </div>
+
+          <h2>📊 재무제표로 검증한 ‘선수금 폭증’</h2>
+
+          <p>“2035년까지 완판”이라는 말은 언론 인터뷰다. 그러나 같은 주장을 회계 숫자로 확인할 수 있다. 이비덴의 <strong>FY2026 2분기(2026년 9월 말) 연결 결산서</strong>에 찍힌 고객 선수금(Advances received)이 그것이다. 선수금은 제품을 인도하기 전에 고객이 미리 넣어 둔 돈이다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-010/card2.jpg" alt="이비덴 고객 선수금 809.5억 엔에서 1,997.5억 엔으로 증가, +146.7%, 2배 vs 3.5배 막대 차트 카드" width="1080" height="1350">
+            <figcaption>고객 선수금은 6개월 만에 1,188억 엔 늘었다. 같은 기간 설비투자 지출의 2.5배다.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th>수치 (FY2026 2분기 결산서)</th>
+                  <th>성격</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>고객 선수금 (2026-03-31)</strong></td>
+                  <td>80,950백만 엔 (809.5억 엔)</td>
+                  <td>확정 잔액</td>
+                </tr>
+                <tr>
+                  <td><strong>고객 선수금 (2026-09-30)</strong></td>
+                  <td>199,746백만 엔 (1,997.5억 엔)</td>
+                  <td>확정 잔액</td>
+                </tr>
+                <tr>
+                  <td><strong>반년 순증</strong></td>
+                  <td>+118,796백만 엔 (+146.7%)</td>
+                  <td>전년 동기는 145억 엔 감소</td>
+                </tr>
+                <tr>
+                  <td><strong>같은 6개월 설비투자 지출</strong></td>
+                  <td>약 483억 엔</td>
+                  <td>선수금 순증의 약 1/2.5</td>
+                </tr>
+                <tr>
+                  <td><strong>향후 설비투자 (FY2026~2028)</strong></td>
+                  <td>약 5,000억 엔</td>
+                  <td>고객 부담·선수금으로 회수 리스크 완화 (통합보고서 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>신규 4개 동 구상</strong></td>
+                  <td>약 2조 엔 (동당 약 5,000억 엔, 약 124억 달러)</td>
+                  <td>착공 전 구상 단계</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>과거 기판 업계는 호황기에 증설했다가 주문이 끊기면 공장을 놀리는 일을 여러 번 겪었다. 그래서 이비덴의 통합보고서 2026은 “FY2026~2028 약 5,000억 엔 설비투자를 고객이 부담하고 일부를 선수금으로 받아 투자 회수 리스크를 최소화한다”고 적고 있다. 2026년 10월 21일에는 엔비디아가 이비덴 오노 공장의 생산능력 확보를 위해 <strong>수십억 달러 규모의 선수금 지급</strong>을 발표했다.</p>
+
+          <p>정리하면 이렇다. 위험을 감수하고 먼저 짓는 사람은 기판 회사가 아니라 돈을 먼저 대는 칩 회사다. 리스크가 옮겨 간 만큼, 자본력이 새로운 진입장벽이 된다.</p>
+
+          <h2>🔍 왜 GPU·HBM 다음 병목이 FC-BGA인가</h2>
+
+          <figure>
+            <img src="../assets/images/issue-010/card3.jpg" alt="GPU·HBM 다이, 초고다층 FC-BGA 기판, 메인보드 연결을 표시한 3D 단면 구조도 카드" width="1080" height="1350">
+            <figcaption>칩이 커지고 한 패키지에 얹는 다이가 늘수록 기판의 층수·면적·평탄도 난도가 함께 오른다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>한 패키지에 얹을 칩이 급증:</strong> GPU 다이 옆에 HBM 스택을 여러 개 붙이고, 고속 네트워킹 칩까지 같은 기판 위에 올리는 구조가 늘고 있다.</li>
+            <li><strong>기판이 메인보드를 대신한다:</strong> 칩과 칩 사이를 오가는 신호를 수십 겹의 미세 구리 회로로 받아내야 해서, 층수·면적·평탄도 요구가 동시에 뛴다.</li>
+            <li><strong>대체 기술이 없다:</strong> 이비덴은 2030년까지 자체 생산능력을 2배로 늘려도 시장 수요는 3.5배로 늘 것으로 본다. 업계 전체 생산능력을 합쳐도 2030년 예상 수요의 절반 수준이라는 설명이다.</li>
+          </ul>
+
+          <h2>🌏 일본·대만·한국 4사 증설 속도전</h2>
+
+          <figure>
+            <img src="../assets/images/issue-010/card4.jpg" alt="이비덴, 킨서스, 유니마이크론, 삼성전기 증설 타임라인과 리스크 체크리스트 카드" width="1080" height="1350">
+            <figcaption>지금 엔비디아 AI용 FC-BGA 기판은 이비덴이 약 65~75%(추정)를 공급한다. 나머지 업체들은 2028~2029년에 속도를 붙인다.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>회사</th>
+                  <th>현재 위치·지원</th>
+                  <th>증설 계획</th>
+                  <th>가동 시점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>이비덴 (일본)</strong></td>
+                  <td>엔비디아 AI FC-BGA 점유 약 65~75%(추정)</td>
+                  <td>신규 4개 동 약 2조 엔(구상), 오노시 부지 11/30 기본합의</td>
+                  <td>2030년 이후</td>
+                </tr>
+                <tr>
+                  <td><strong>킨서스 (대만)</strong></td>
+                  <td>엔비디아 10억 달러 이상 지원, 전용 캐파 3.5배 이상 확대</td>
+                  <td>기존 공장 활용 + 장비 추가</td>
+                  <td>2027년 하반기 생산 시작 → 2028년 3분기 풀가동</td>
+                </tr>
+                <tr>
+                  <td><strong>유니마이크론 (대만)</strong></td>
+                  <td>기존 공장 활용 장비 추가</td>
+                  <td>증설</td>
+                  <td>2028년 중반 풀가동</td>
+                </tr>
+                <tr>
+                  <td><strong>삼성전기 (한국)</strong></td>
+                  <td>3분기 말 선수금 약 1조 1,100억 원, 11/18 엔비디아 협력 강화</td>
+                  <td>세종 4.27조 원·베트남 2.51조 원(건물 포함 약 8조 원)</td>
+                  <td>12/18 루빈 샘플 투입 → 2027년 하반기 양산 → 2029년 본격화</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>삼성전기는 2026년 12월 18일 세종사업장에서 엔비디아 차세대 GPU ‘루빈(Rubin)’용 FC-BGA 샘플 투입식을 열었다. 2027년 하반기 양산에 들어가 2029년 본격 양산 체계를 갖춘다는 계획이다. 대만 업체들은 새 공장을 짓기보다 기존 라인에 장비를 더 얹는 방식으로 2028년 풀가동을 노린다.</p>
+
+          <h2>⚠️ 과장된 숫자 뒤의 조건: 계획과 실제를 구분하자</h2>
+
+          <ul>
+            <li><strong>2조 엔·신규 4개 동은 아직 착공 전 구상이다:</strong> 기푸현 오노시 부지(약 16.5ha)는 2026년 11월 30일 기본합의만 맺었다.</li>
+            <li><strong>예약의 법적 조건은 비공개다:</strong> 2035년 예약이 어느 정도 구속력을 갖는지, 최소 구매 물량과 해지·환불 조건이 어떻게 되는지는 공시되지 않았다.</li>
+            <li><strong>수요의 전제가 흔들리면 늘릴수록 위험하다:</strong> 데이터센터 전력·자금조달이 지연되면 고객사 투자 일정이 밀리고, 기판 납품 시차도 함께 밀릴 수 있다.</li>
+            <li><strong>기준 시점:</strong> 위 수치는 2026년 10월 29일 제출된 FY2026 2분기 결산서와 12월 22일 인터뷰를 기준으로 한다.</li>
+          </ul>
+
+          <h2>✅ 앞으로 확인할 3가지 체크포인트</h2>
+
+          <figure>
+            <img src="../assets/images/issue-010/card5.jpg" alt="기판에서 읽는 2027 AI 인프라 3포인트 체크포인트 카드" width="1080" height="1350">
+            <figcaption>병목의 위치, 계약의 질, 자본 진입장벽 순으로 확인하면 된다.</figcaption>
+          </figure>
+
+          <ol>
+            <li><strong>FY2026 결산(2027년 3월 말) 공시:</strong> 이비덴이 추가 투자를 공시하면 고객 부담 비율과 최소 구매 약정이 얼마나 적히는지 본다.</li>
+            <li><strong>삼성전기 세종 신공장 수율·양산 속도:</strong> 루빈용 기판이 2027년 하반기에 계획대로 나오는지가 첫 관문이다.</li>
+            <li><strong>후발 AI 칩 기업의 기판 조달 여건:</strong> 빅테크가 생산능력을 선점할수록 후발 주자의 조달 난도가 올라간다.</li>
+          </ol>
+
+          <p>AI 인프라의 병목은 GPU와 HBM에서 끝나지 않는다. 그 아래에서 <strong>공장을 짓기도 전에 고객이 돈을 먼저 내는 판</strong>이 벌어지고 있다는 것이 이비덴의 재무제표가 보여 주는 변화다.</p>
+
+          <div class="sources">
+            <h2>출처</h2>
+            <ul>
+              <li><a href="https://www.ibiden.com/ir/library/statement/items/tannshinn2026Q2.pdf" target="_blank" rel="noopener">Ibiden FY2026 2분기 연결 결산서 (2026.10.29)</a></li>
+              <li><a href="https://www.ibiden.com/ir/items/IntegratedReport2026_en.pdf" target="_blank" rel="noopener">Ibiden Integrated Report 2026</a></li>
+              <li><a href="https://xenospectrum.com/en/ibiden-substrate-capacity-2035-prepayment/" target="_blank" rel="noopener">XenoSpectrum (2026.12.23) — Ibiden substrate capacity through 2035, prepayment</a></li>
+              <li><a href="https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/" target="_blank" rel="noopener">TrendForce (2026.12.23) — Ibiden substrate capacity nearly sold out through 2035</a></li>
+              <li><a href="https://www.vlsi.kr/en/ibiden-substrate-capacity-2035-flash-en/" target="_blank" rel="noopener">VLSI.kr (2026.12.25) — Ibiden 2035 capacity flash</a></li>
+              <li><a href="https://www.dt.co.kr/article/12102458" target="_blank" rel="noopener">디지털타임스 (2026.12.27) — 이비덴 기판 2035년까지 예약 마감</a></li>
+              <li><a href="https://www.samsungsem.com/kr/newsroom/news/view.do?id=10781" target="_blank" rel="noopener">삼성전기 뉴스룸 (2026.12.18) — 엔비디아 루빈용 FC-BGA 샘플 투입</a></li>
+              <li><a href="https://samsungsem.com/kr/newsroom/news/view.do?id=10702" target="_blank" rel="noopener">삼성전기 뉴스룸 (2026.11.18) — 엔비디아 협력 강화</a></li>
+              <li><a href="https://www.thelec.net/news/articleView.html?idxno=16614" target="_blank" rel="noopener">The Elec (2026.12.21) — FC-BGA 증설 경쟁</a></li>
+              <li><a href="https://newspim.com/news/view/20261202000368" target="_blank" rel="noopener">뉴스핌 (2026.12.02) — 엔비디아 AI 기판, 이비덴 점유율 65~75% 추정</a></li>
+            </ul>
+          </div>
+
+          <p class="disclaimer">이 글은 정보 제공을 위한 것이며 투자 권유가 아닙니다. 공시된 확정 수치와 언론 보도·구상 단계 계획을 구분해 읽어야 합니다.</p>
+        </article>
+      </div>
+
+      <div class="lang-block" data-lang-block="en" lang="en" hidden>
+        <div class="breadcrumb"><a href="../">AI Infra Note</a> / Semiconductors · Packaging · AI Supply Chain</div>
+
+        <header class="article-header">
+          <div class="meta">2026.12.27 · Semiconductors · Packaging · Supply Chain · ~6 min read</div>
+          <h1>Booked Through 2035: Why AI Chipmakers Are Prepaying Billions for Package Substrates</h1>
+          <p class="dek">On December 22, Ibiden president Koji Kawashima told Bloomberg that most of the company’s IC package substrate capacity through 2035 is already booked. Ibiden’s latest filings show customer advances nearly doubling to ¥199.7B in six months — money arriving before the factories are built.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-010/card1.jpg" alt="Booked through 2035: Why AI chipmakers prepay for FC-BGA package substrates — cover card" width="1080" height="1350">
+            <figcaption>An FC-BGA package substrate sits under an AI accelerator. Ibiden says most capacity is booked through 2035.</figcaption>
+          </figure>
+
+          <p>Under every GPU and HBM stack is an <strong>FC-BGA (flip-chip ball grid array) package substrate</strong> — dozens of layers of hair-thin copper traces that carry signals between the chip and the motherboard.</p>
+
+          <p>In a Bloomberg interview on December 22, Ibiden president Koji Kawashima said high-performance capacity for these substrates is <strong>mostly booked through 2035</strong>, with the rest expected to sell out within 2026. He said Ibiden won’t break existing customer contracts even for <strong>4x the price</strong>, and that Chinese customers hold <strong>zero</strong> allocated volume.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 At a Glance</p>
+            <ul>
+              <li><strong>Breaking (Dec 22)</strong> — Ibiden: capacity largely booked through 2035, 4x offers refused, zero volume for Chinese customers.</li>
+              <li><strong>The filings back it up</strong> — Customer advances (Advances received) rose from <strong>¥80.95B</strong> on March 31, 2026 to <strong>¥199.75B</strong> on September 30 — up <strong>146.7%</strong>, about <strong>2.5x</strong> the ¥48.3B capex spending in the same six months.</li>
+              <li><strong>The gap</strong> — Ibiden’s own capacity doubles by 2030 while market demand is seen up 3.5x; industry-wide supply would still meet only about half of 2030 demand.</li>
+              <li><strong>Rivals scaling</strong> — Samsung Electro-Mechanics held a sample-in event in Sejong on Dec 18 for Nvidia’s next-gen “Rubin” FC-BGA (mass production 2H 2027, full ramp 2029). Taiwan’s Kinsus and Unimicron target full utilization in 2028.</li>
+              <li><strong>What is still a concept</strong> — Ibiden’s ¥2T, four-building plan is pre-construction; the Ono site is only a basic agreement (Nov 30).</li>
+            </ul>
+          </div>
+
+          <h2>📊 The Numbers: Advances Up 146.7% in Six Months</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Figure (FY2026 Q2 filings)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Customer advances (Mar 31, 2026)</strong></td>
+                  <td>¥80,950M</td>
+                  <td>Reported balance</td>
+                </tr>
+                <tr>
+                  <td><strong>Customer advances (Sep 30, 2026)</strong></td>
+                  <td>¥199,746M</td>
+                  <td>Reported balance</td>
+                </tr>
+                <tr>
+                  <td><strong>Six-month increase</strong></td>
+                  <td>+¥118,796M (+146.7%)</td>
+                  <td>Prior-year period: −¥14.5B</td>
+                </tr>
+                <tr>
+                  <td><strong>Capex in the same period</strong></td>
+                  <td>~¥48.3B</td>
+                  <td>Advances rose ~2.5x capex</td>
+                </tr>
+                <tr>
+                  <td><strong>Planned capex (FY2026–28)</strong></td>
+                  <td>~¥500B</td>
+                  <td>Customer-funded in part via advances</td>
+                </tr>
+                <tr>
+                  <td><strong>New four-building concept</strong></td>
+                  <td>~¥2T (~$12.4B)</td>
+                  <td>Pre-construction concept</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Substrate makers historically built capacity in booms and idled it when orders dried up. Ibiden’s Integrated Report 2026 explicitly says customers are bearing part of its ~¥500B FY2026–28 investment through advances to minimize recovery risk. On October 21, 2026, Nvidia announced a multi-billion-dollar prepayment to secure capacity at Ibiden’s Ono plant.</p>
+
+          <h2>🔍 Why FC-BGA Is the Next Bottleneck After GPU and HBM</h2>
+
+          <ul>
+            <li><strong>More dies per package:</strong> a GPU die flanked by multiple HBM stacks and networking silicon on the same substrate.</li>
+            <li><strong>No drop-in substitute:</strong> finer lines and more layers are required as packages grow, and yields are hard to scale.</li>
+            <li><strong>Demand gap:</strong> Ibiden sees demand up 3.5x by 2030 against 2x own capacity; industry supply would cover about half of demand.</li>
+          </ul>
+
+          <figure>
+            <img src="../assets/images/issue-010/card4.jpg" alt="Ibiden, Kinsus, Unimicron and Samsung Electro-Mechanics capacity timeline with risk checklist" width="1080" height="1350">
+            <figcaption>Ibiden supplies an estimated 65–75% of Nvidia’s AI FC-BGA substrates; rivals ramp in 2028–2029.</figcaption>
+          </figure>
+
+          <h2>⚠️ What Remains Unbuilt — and What to Watch</h2>
+
+          <ul>
+            <li><strong>The ¥2T, four-building plan is pre-construction:</strong> the ~16.5ha Ono site only reached a basic agreement on Nov 30, 2026.</li>
+            <li><strong>Reservation terms are undisclosed:</strong> minimum volumes, cancellation and refund conditions for the “through 2035” bookings are not public.</li>
+            <li><strong>Demand depends on power and financing:</strong> if data center timelines slip, substrate orders could slip too.</li>
+          </ul>
+
+          <ol>
+            <li><strong>FY2026 full-year filings (end-March 2027):</strong> how much of any new investment is customer-funded, and what minimum purchase commitments are disclosed.</li>
+            <li><strong>Samsung Electro-Mechanics’ Sejong ramp:</strong> yields and timing for Rubin substrates in 2H 2027.</li>
+            <li><strong>Access for latecomer AI chipmakers:</strong> the more capacity incumbents lock up, the harder procurement becomes for challengers.</li>
+          </ol>
+
+          <p class="disclaimer">This article is for informational purposes only and is not investment advice. Distinguish confirmed filings from media reports and pre-construction plans.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 AI 인프라 노트</span>
+      <nav aria-label="하단 메뉴">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">@ai.infra.note</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-btn');
+      var blocks = document.querySelectorAll('.lang-block');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+      var titles = {
+        ko: '9년 뒤 공장까지 완판… AI 칩 기업들은 왜 기판값부터 먼저 낼까? (이비덴 2035년 예약 마감과 삼성전기) | AI 인프라 노트',
+        en: 'Booked Through 2035: Why AI Chipmakers Are Prepaying Billions for Package Substrates | AI Infra Note'
+      };
+      var descriptions = {
+        ko: '일본 이비덴의 2035년 FC-BGA 생산능력 예약 마감 발언과 반년 만에 1,997억 엔으로 뛴 고객 선수금 구조를 1차 결산서로 분석합니다. 엔비디아 루빈용 삼성전기·대만 증설 타임라인과 실제 리스크까지 정리했습니다.',
+        en: 'Inside Ibiden’s 2035 FC-BGA capacity claims, its 147% surge in customer advances (¥199.7B), Nvidia’s Rubin diversification into Samsung Electro-Mechanics and Taiwan, and what remains unbuilt.'
+      };
+      var ogTitles = {
+        ko: '9년 뒤 공장까지 완판… AI 칩 기업들은 왜 기판값부터 먼저 낼까? (이비덴 2035년 예약 마감과 삼성전기)',
+        en: 'Booked Through 2035: Why AI Chipmakers Are Prepaying Billions for Package Substrates'
+      };
+      var ogDescriptions = {
+        ko: '2035년 예약 마감이라는 말의 근거는 재무제표의 고객 선수금 +146.7%. 계획과 착공 전 구상을 구분해 읽는 법.',
+        en: 'Customer advances up 147% to ¥199.7B — money arriving before the factories exist.'
+      };
+
+      function setLang(lang, updateUrl) {
+        lang = lang === 'en' ? 'en' : 'ko';
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        blocks.forEach(function (block) {
+          block.hidden = block.getAttribute('data-lang-block') !== lang;
+        });
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+        if (ogTitle) ogTitle.setAttribute('content', ogTitles[lang]);
+        if (ogDesc) ogDesc.setAttribute('content', ogDescriptions[lang]);
+        if (updateUrl && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      setLang(params.get('lang') === 'en' ? 'en' : 'ko', false);
+
+      window.addEventListener('popstate', function () {
+        var p = new URLSearchParams(window.location.search);
+        setLang(p.get('lang') === 'en' ? 'en' : 'ko', false);
+      });
+    })();
+  </script>
+</body>
+</html>
