@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비상시 30분 안에 전기 끊어라? — 텍사스 ERCOT 데이터센터 '강제 차단' 규칙과 185GW 자체발전의 착시 | AI 인프라 노트</title>
+  <meta name="description" content="텍사스 전력망 ERCOT의 임시 BSCL 차단 계획(M-A122226-01)과 PUCT 59142 대규모 부하 보고서를 1차 출처로 분석해, 185GW 자체발전의 실제 구조와 2027년 AI 데이터센터 전력 전략 변화를 짚습니다.">
+  <link rel="canonical" href="https://saladentjh.github.io/ai-infra-note/posts/011-ercot-30min-datacenter-curtailment.html">
+  <link rel="alternate" hreflang="ko" href="https://saladentjh.github.io/ai-infra-note/posts/011-ercot-30min-datacenter-curtailment.html">
+  <link rel="alternate" hreflang="en" href="https://saladentjh.github.io/ai-infra-note/posts/011-ercot-30min-datacenter-curtailment.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://saladentjh.github.io/ai-infra-note/posts/011-ercot-30min-datacenter-curtailment.html">
+  <meta property="og:title" content="비상시 30분 안에 전기 끊어라? — 텍사스 ERCOT 데이터센터 '강제 차단' 규칙과 185GW 자체발전의 착시">
+  <meta property="og:description" content="지금 지정 대상은 0곳이지만 잠재 대상은 118곳·66GW. 185GW 자체발전 중 93.2GW는 전력망과 병렬 운전이 불가한 백업이다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saladentjh.github.io/ai-infra-note/posts/011-ercot-30min-datacenter-curtailment.html">
+  <meta property="og:image" content="https://saladentjh.github.io/ai-infra-note/assets/images/issue-011/card1.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark">⚡</span>
+        <span>AI 인프라 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../">홈</a>
+        <a href="../#posts">글</a>
+        <a href="../about.html">소개</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">인스타</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="article">
+      <div class="lang-bar" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <div class="lang-block" data-lang-block="ko" lang="ko">
+        <div class="breadcrumb"><a href="../">AI 인프라 노트</a> / 전력 · 에너지 · 텍사스 ERCOT</div>
+
+        <header class="article-header">
+          <div class="meta">2026.12.28 · 전력 · 에너지 · 텍사스 전력망 · 읽는 시간 약 6분</div>
+          <h1>비상시 30분 안에 전기 끊어라? — 텍사스 ERCOT 데이터센터 ‘강제 차단’ 규칙과 185GW 자체발전의 착시</h1>
+          <p class="dek">텍사스 전력망 운영사 ERCOT이 비상시 대형 데이터센터의 전력망 수전을 30분 안에 전면 차단할 수 있는 임시 계획(M-A122226-01)을 내놨다. 지금 당장 지정된 곳은 0곳이지만, 이 규칙이 들춰낸 건 ‘자체발전 185GW’의 절반이 전력망과 같이 못 돌리는 비상 백업(93.2GW·디젤 71.4GW)이라는 사실이다.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-011/card1.jpg" alt="AI 데이터센터, 비상시 30분 안에 전기 끊어라? 텍사스 ERCOT 디젤 백업 야드와 변전소 표지 카드" width="1080" height="1350">
+            <figcaption>텍사스 대형 데이터센터 옆 디젤 백업 발전기 야드와 변전소. ERCOT은 자체 백업 50% 이상 시설의 비상 차단 매뉴얼을 먼저 깔았다.</figcaption>
+          </figure>
+
+          <p>AI 데이터센터를 지을 때 “땅 싸고 전기 빨리 들어오는 곳” 하면 텍사스가 늘 1순위였다. 그런데 2026년 12월 22일 텍사스 전력망 운영사 ERCOT이 시장 공지 <code>M-A122226-01</code>을 통해 임시 비상 차단 계획(Interim BSCL Curtailment Plan)을 발표했다.</p>
+
+          <p>핵심은 단순하다. 전력망이 비상 2단계(EEA Level 2)에 들어가고 시장 수단이 바닥나면, 자체 백업 발전이 부하의 50% 이상을 감당할 수 있는 대형 시설(75MW 이상 기준)에 <strong>핫라인 지시 후 30분 안에 전력망 수전을 전면 끊으라</strong>는 것이다.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 한눈에 보기</p>
+            <ul>
+              <li><strong>속보 (12/22 공지 · 12/26~27 외신 조명)</strong> — ERCOT, SB 6(PURA §37.0561(e)) 근거로 비상시 <strong>30분 내 전면 차단</strong> 임시 계획 발표.</li>
+              <li><strong>현재 vs 잠재</strong> — 지금 지정된 대상은 <strong>0곳</strong>. 다만 12월 10일 보고서(PUCT 59142) 기준 잠재 대상은 <strong>118곳 · 약 66GW</strong>.</li>
+              <li><strong>185GW의 속내</strong> — 개발사 자가신고 합산 명목 185.0GW 중 <strong>93.2GW(50.4%)는 망 병렬 불가 백업</strong>(디젤 71.4GW). 상시 발전은 60.4GW뿐이다.</li>
+              <li><strong>진짜 자립률</strong> — 분석 대상 429곳 중 순수 전력망 무의존 시설은 <strong>단 14곳(3.3%)</strong>.</li>
+              <li><strong>다음 일정</strong> — <strong>2027년 1월 13일</strong> ERCOT SB 6 워크숍이 정식 규정화의 분기점이다.</li>
+            </ul>
+          </div>
+
+          <h2>⚡ 비상시 ‘30분 룰’은 어떻게 작동할까?</h2>
+
+          <p>법적 근거는 2025년 6월 20일 주지사가 서명한 텍사스 상원법안 <strong>SB 6</strong>다. ERCOT은 이 법령에 따라 정식 규정화 전까지 쓸 임시 매뉴얼을 먼저 시행(적용일 12월 18일)했다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-011/card2.jpg" alt="비상시 30분 룰 작동 절차: EEA 2단계 발령, 예비력 외 수단 소진, 30분 내 전면 차단, 예비력 2,000MW 회복 시 해제" width="1080" height="1350">
+            <figcaption>핫라인 지시 후 30분 내 대상 시설 전체를 동시에 차단한다. 예비력(PRC) 2,000MW 이상 회복이 예상될 때 해제된다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>발동 조건</strong> — EEA Level 2 선포 + 주파수 대응 예비력을 제외한 모든 시장 수단 소진 시.</li>
+            <li><strong>대상 조건 (BSCL)</strong> — 75MW 이상 대형 부하 중, 전력망으로 역송하지 않는 자체 백업 발전이 부하의 50% 이상을 감당하는 시설.</li>
+            <li><strong>차단·해제</strong> — 대상 전 시설에 <strong>동시</strong> 발동, 30분 내 수전 차단. 예비력(PRC)이 차단 없이 2,000MW 이상 유지될 것으로 보이면 해제.</li>
+            <li><strong>비공개 명단</strong> — 송전사업자(TO) 전용 MIS에만 공개되며, <strong>매주 수요일</strong> 갱신된다.</li>
+            <li><strong>가격 왜곡 방지</strong> — 강제 차단 발동 시 법령상 ‘강제 정전(firm load shed)’과 동일하게 도매전력가격을 보정한다.</li>
+          </ul>
+
+          <h2>📊 자체발전 185GW의 해부 — 왜 절반이 착시일까?</h2>
+
+          <p>이 뉴스에서 반드시 짚고 넘어가야 할 전제가 있다. 12월 10일 공개된 ERCOT 대규모 부하 보고서(PUCT Project No. 59142, Item 101)의 <strong>177.4GW와 185.0GW는 개발사 자가신고 합산치(미검증)</strong>다. ERCOT 스스로도 “모든 프로젝트가 실제로 지어지지 않으므로 과대 계상돼 있다”고 명시했다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-011/card3.jpg" alt="전체 명목 설비 185.0GW 중 비상 백업 93.2GW(디젤 71.4GW), 상시 발전 60.4GW, 순수 무의존 14곳 비교 막대 차트" width="1080" height="1350">
+            <figcaption>개발사가 신고한 자체발전 185.0GW 가운데 절반은 평상시 전력망과 같이 못 돌리는 백업이다.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>항목 (Item 101 · 429곳 분석)</th>
+                  <th>수치</th>
+                  <th>비고 / 한계</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>요청 전력망 수요 (2032 피크)</strong></td>
+                  <td>177.4GW (총 피크 184.3GW)</td>
+                  <td>자가신고 · 미검증 합산</td>
+                </tr>
+                <tr>
+                  <td><strong>비교: 텍사스 역대 피크</strong></td>
+                  <td>91.1GW</td>
+                  <td>2026-07-22 확정 기록</td>
+                </tr>
+                <tr>
+                  <td><strong>자체발전 명목 설비 합계</strong></td>
+                  <td>185.0GW</td>
+                  <td>계획 포함 합산</td>
+                </tr>
+                <tr>
+                  <td><strong>비상 백업 (망 병렬 불가)</strong></td>
+                  <td>93.2GW (50.4%)</td>
+                  <td>이 중 <strong>디젤 71.4GW</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>상시 발전 (Primary)</strong></td>
+                  <td>60.4GW (32.6%)</td>
+                  <td>미분류 29.3GW · 차단 전용 2.1GW 별도</td>
+                </tr>
+                <tr>
+                  <td><strong>순수 전력망 무의존 시설</strong></td>
+                  <td>14곳 (3.3%)</td>
+                  <td>2032 피크 자급 가능은 51곳</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>⚠️ 시장이 놓치는 진짜 변수 3가지</h2>
+
+          <figure>
+            <img src="../assets/images/issue-011/card4.jpg" alt="시장이 놓치는 진짜 변수 3가지: 수요가 피크의 2배, 스스로 안 줄인다, 디젤도 무한정 못 쓴다" width="1080" height="1350">
+            <figcaption>계획 물량을 덜어내더라도, 자발적 감축 유인이 낮고 환경 규제 예외도 없어 병목은 그대로다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>01. 수요가 역대 피크의 2배</strong> — 자가신고 중복·취소분을 고려하더라도 2032년 요청 수요 177.4GW는 텍사스 역대 최고 수요(91.1GW)의 약 2배다.</li>
+            <li><strong>02. 스스로 안 줄인다</strong> — 자발적 수요반응(DR) 참여 예정은 <strong>47곳</strong>뿐이고, 희망 감축 보상 가격 중앙값은 <strong>$1,500/MWh</strong>에 달한다.</li>
+            <li><strong>03. 디젤도 무한정 못 돌린다</strong> — ERCOT은 비상 차단 명령을 받더라도 <strong>연방·주 배출 한도 등 환경 규제를 위반할 수 없다</strong>고 못 박았다. 백업 설비가 있어도 장시간 대체 전원이 될 수 없다는 뜻이다.</li>
+          </ul>
+
+          <h2>🧭 PJM·글로벌 병목과 2027년 체크포인트</h2>
+
+          <p>12월 24일 다룬 <a href="007-pjm-power-shortfall-data-center-rules.html">PJM 16.3GW 전력 부족 사태</a>와 비교하면 대비가 뚜렷하다. PJM이 기존 전력망 경매 가격과 우선순위 규칙을 고쳐 버티는 쪽이라면, 텍사스 ERCOT은 <strong>“자체 백업 있는 대형 부하부터 끊는다”</strong>는 비상 프로토콜을 제도화했다.</p>
+
+          <p>로이터 등 외신(12월 27일)도 대형 가스터빈 납기가 최대 6년까지 밀리고 변압기 대기 기간이 3년 새 2배로 뛰었다고 짚었다. 결국 2027년 AI 데이터센터의 승부처는 땅값이나 GPU 계약이 아니라, <strong>전력망과 병렬 운전이 가능한 상시 전원(가스·원전·장주기 BESS)</strong>을 누가 먼저 확보하느냐로 좁혀지고 있다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-011/card5.jpg" alt="2027 AI 인프라 체크포인트: 2027-01-13 워크숍, 매주 수요일 명단 갱신, 상시 전원 확보 속도" width="1080" height="1350">
+            <figcaption>앞으로 봐야 할 3가지 일정·지표. 임시 규칙이 정식 규정이 되는 2027년 1월 13일이 첫 분기점이다.</figcaption>
+          </figure>
+
+          <div class="disclaimer">
+            <strong>안내</strong> — 본 글은 공개된 1차 자료(ERCOT 시장 공지 및 PUCT 보고서)를 토대로 작성한 정보 정리이며 투자 권유가 아닙니다. 설비 용량 수치는 개발사 자가신고 합산치로, 실제 착공·가동 규모와 다를 수 있습니다.
+          </div>
+
+          <section class="sources">
+            <h2>출처</h2>
+            <ul>
+              <li>ERCOT Market Notice M-A122226-01 (2026-12-22): <a href="https://www.ercot.com/services/comm/mkt_notices/M-A122226-01" target="_blank" rel="noopener">ercot.com</a></li>
+              <li>ts2.tech, <em>ERCOT gives qualifying Texas data centers 30 minutes to make emergency power cuts</em> (2026-12-27): <a href="https://ts2.tech/en/ercot-sets-30-minute-deadline-for-emergency-power-cuts-at-qualifying-texas-data-centers/" target="_blank" rel="noopener">ts2.tech</a></li>
+              <li>Dock Line Magazine, <em>ERCOT Publishes Interim Plan to Curtail Large Loads With Backup Power</em> (2026-12-26): <a href="https://docklinemagazine.com/business/ercot-interim-plan-curtail-large-loads-backup-power" target="_blank" rel="noopener">docklinemagazine.com</a></li>
+              <li>The Texas Dispatch, <em>ERCOT Plan to Curtail Data Centers With Backup Power</em> (2026-12-24): <a href="https://thetexasdispatch.com/ercot-sb6-backup-supported-curtailable-loads-data-center-curtailment-plan/" target="_blank" rel="noopener">thetexasdispatch.com</a></li>
+              <li>Ask the Grid / Build (ERCOT Dec 10 PUCT Project No. 59142, Item 101 analysis): <a href="https://askthegrid.com/stories/ercot-data-center-community-impact" target="_blank" rel="noopener">askthegrid.com</a> · <a href="https://build.inc/insights/ercot-data-center-impact-report-power-water" target="_blank" rel="noopener">build.inc</a></li>
+              <li>Reuters / The Sun Malaysia, <em>Power shortage will cut AI mania short</em> (2026-12-27): <a href="https://thesun.my/business/power-shortage-will-cut-ai-mania-short/" target="_blank" rel="noopener">thesun.my</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+
+      <div class="lang-block" data-lang-block="en" lang="en" hidden>
+        <div class="breadcrumb"><a href="../">AI Infra Note</a> / Power &amp; Grid · Texas ERCOT</div>
+
+        <header class="article-header">
+          <div class="meta">Dec 28, 2026 · Power &amp; Grid · Texas ERCOT · ~6 min read</div>
+          <h1>Cut Grid Power in 30 Minutes? Texas ERCOT’s Interim Data Center Rule and the 185 GW On-Site Mirage</h1>
+          <p class="dek">ERCOT’s new interim rule (Market Notice M-A122226-01) lets the Texas grid operator order qualifying large data centers off the grid within 30 minutes during an emergency. Zero facilities are designated today — yet the underlying PUCT 59142 data reveals that half of the headline “185 GW” of on-site generation is isolated backup power (93.2 GW, including 71.4 GW of diesel) that cannot run in parallel with the grid.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-011/card1.jpg" alt="Cut grid power in 30 minutes? Texas data center diesel backup yard and substation" width="1080" height="1350">
+            <figcaption>Industrial standby diesel generator yards next to a Texas substation. ERCOT is putting its emergency curtailment playbook in place before designating its first sites.</figcaption>
+          </figure>
+
+          <p>Texas has long been the top U.S. destination for fast AI data center buildouts. On December 22, 2026, ERCOT issued Market Notice <code>M-A122226-01</code>, detailing its Interim Backup-Supported Curtailable Load (BSCL) Curtailment Plan under Texas Senate Bill 6 (PURA §37.0561(e)).</p>
+
+          <p>When the grid enters <strong>EEA Level 2</strong> and non-frequency market services are exhausted, qualifying large loads with non-exporting on-site backup covering at least 50% of demand must disconnect from the grid <strong>within 30 minutes</strong> of an ERCOT hotline order.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 Key Takeaways</p>
+            <ul>
+              <li><strong>The Rule (Dec 22 notice)</strong> — Simultaneous 30-minute curtailment of all designated BSCL loads during EEA Level 2; lifted once PRC reserves are expected to remain ≥2,000 MW without curtailment.</li>
+              <li><strong>Zero Today, 118 Potential</strong> — ERCOT has designated <strong>0 facilities</strong> so far. Its Dec 10 report (PUCT 59142, Item 101) identifies <strong>118 large loads (~66 GW)</strong> potentially meeting the ≥50% backup threshold.</li>
+              <li><strong>The 185 GW Mirage</strong> — Out of 185.0 GW in self-reported on-site capacity, <strong>93.2 GW (50.4%) is isolated backup</strong> (71.4 GW diesel). Only 60.4 GW is primary generation.</li>
+              <li><strong>True Grid Independence</strong> — Only <strong>14 of 429</strong> analyzed facilities (3.3%) project zero net grid draw.</li>
+              <li><strong>Key Date</strong> — ERCOT’s SB 6 Large Load Curtailment Workshop on <strong>January 13, 2027</strong> marks the pivot toward permanent rules.</li>
+            </ul>
+          </div>
+
+          <h2>⚡ Inside the 30-Minute Rule</h2>
+          <ul>
+            <li><strong>Trigger</strong> — EEA Level 2 declared and all market services other than frequency-responsive reserves exhausted.</li>
+            <li><strong>Confidential Registry</strong> — Published only on the Transmission Operator MIS portal and updated every <strong>Wednesday</strong>.</li>
+            <li><strong>Price Integrity</strong> — Mandatory BSCL curtailment triggers scarcity pricing adjustments equivalent to firm load shed.</li>
+            <li><strong>Environmental Limits Remain</strong> — Emergency orders do not waive federal or state air-emission limits on diesel backup units.</li>
+          </ul>
+
+          <h2>📊 Dissecting 185 GW of On-Site Generation</h2>
+          <p>ERCOT explicitly cautions that figures in its December 10 report are <strong>unverified developer self-reports</strong> and overstate what will actually be built. Even with that caveat, the structural split is stark:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric (PUCT 59142, 429 sites)</th>
+                  <th>Figure</th>
+                  <th>Context / Caveat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>2032 Peak Grid Request</strong></td>
+                  <td>177.4 GW (184.3 GW total peak)</td>
+                  <td>Unverified self-reported pipeline</td>
+                </tr>
+                <tr>
+                  <td><strong>Texas All-Time Peak</strong></td>
+                  <td>91.1 GW</td>
+                  <td>Actual record (July 22, 2026)</td>
+                </tr>
+                <tr>
+                  <td><strong>On-Site Backup (Non-Parallel)</strong></td>
+                  <td>93.2 GW (50.4%)</td>
+                  <td>Includes <strong>71.4 GW diesel</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Primary On-Site Generation</strong></td>
+                  <td>60.4 GW (32.6%)</td>
+                  <td>29.3 GW unclassified · 2.1 GW curtailment-only</td>
+                </tr>
+                <tr>
+                  <td><strong>Pure Zero-Grid-Draw Sites</strong></td>
+                  <td>14 sites (3.3%)</td>
+                  <td>51 sites can cover 2032 peak with primary power</td>
+                </tr>
+                <tr>
+                  <td><strong>Voluntary DR Participation</strong></td>
+                  <td>47 sites</td>
+                  <td>Median strike price: <strong>$1,500/MWh</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>🧭 Strategic Takeaway for 2027</h2>
+          <p>Compare Texas with our December 24 analysis of <a href="007-pjm-power-shortfall-data-center-rules.html?lang=en">PJM’s 16.3 GW shortfall</a>. While PJM leans on capacity auction reforms, ERCOT is formalizing mandatory disconnection of backup-heavy data centers. With global gas-turbine lead times stretching up to six years, the real 2027 moat in AI infrastructure is not land or GPU allocations — it is <strong>grid-parallel, continuous primary power</strong> (gas, nuclear, and long-duration BESS).</p>
+
+          <div class="disclaimer">
+            <strong>Disclaimer</strong> — This article summarizes public regulatory filings (ERCOT Market Notice M-A122226-01 and PUCT Project No. 59142) for informational purposes only and is not investment advice. Self-reported development figures may not materialize.
+          </div>
+
+          <section class="sources">
+            <h2>Sources</h2>
+            <ul>
+              <li>ERCOT Market Notice M-A122226-01 (Dec 22, 2026): <a href="https://www.ercot.com/services/comm/mkt_notices/M-A122226-01" target="_blank" rel="noopener">ercot.com</a></li>
+              <li>ts2.tech (Dec 27, 2026): <a href="https://ts2.tech/en/ercot-sets-30-minute-deadline-for-emergency-power-cuts-at-qualifying-texas-data-centers/" target="_blank" rel="noopener">ts2.tech</a></li>
+              <li>Dock Line Magazine (Dec 26, 2026): <a href="https://docklinemagazine.com/business/ercot-interim-plan-curtail-large-loads-backup-power" target="_blank" rel="noopener">docklinemagazine.com</a></li>
+              <li>The Texas Dispatch (Dec 24, 2026): <a href="https://thetexasdispatch.com/ercot-sb6-backup-supported-curtailable-loads-data-center-curtailment-plan/" target="_blank" rel="noopener">thetexasdispatch.com</a></li>
+              <li>Ask the Grid / Build (PUCT 59142 Item 101): <a href="https://askthegrid.com/stories/ercot-data-center-community-impact" target="_blank" rel="noopener">askthegrid.com</a> · <a href="https://build.inc/insights/ercot-data-center-impact-report-power-water" target="_blank" rel="noopener">build.inc</a></li>
+              <li>Reuters / The Sun Malaysia (Dec 27, 2026): <a href="https://thesun.my/business/power-shortage-will-cut-ai-mania-short/" target="_blank" rel="noopener">thesun.my</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 AI 인프라 노트 · @ai.infra.note</div>
+      <div class="footer-links">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-btn');
+      var blocks = document.querySelectorAll('.lang-block');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+      var titles = {
+        ko: "비상시 30분 안에 전기 끊어라? — 텍사스 ERCOT 데이터센터 '강제 차단' 규칙과 185GW 자체발전의 착시 | AI 인프라 노트",
+        en: "Cut Grid Power in 30 Minutes? Texas ERCOT's Interim Data Center Rule and the 185 GW On-Site Mirage | AI Infra Note"
+      };
+      var descriptions = {
+        ko: '텍사스 전력망 ERCOT의 임시 BSCL 차단 계획(M-A122226-01)과 PUCT 59142 대규모 부하 보고서를 1차 출처로 분석해, 185GW 자체발전의 실제 구조와 2027년 AI 데이터센터 전력 전략 변화를 짚습니다.',
+        en: 'Analyzing ERCOT Market Notice M-A122226-01 and PUCT Project 59142 data to separate isolated diesel backup from true primary power across Texas AI buildout.'
+      };
+      var ogTitles = {
+        ko: "비상시 30분 안에 전기 끊어라? — 텍사스 ERCOT 데이터센터 '강제 차단' 규칙과 185GW 자체발전의 착시",
+        en: "Cut Grid Power in 30 Minutes? Texas ERCOT's Interim Data Center Rule and the 185 GW On-Site Mirage"
+      };
+      var ogDescriptions = {
+        ko: '지금 지정 대상은 0곳이지만 잠재 대상은 118곳·66GW. 185GW 자체발전 중 93.2GW는 전력망과 병렬 운전이 불가한 백업이다.',
+        en: 'Zero sites designated today, 118 (~66 GW) potentially in scope. Half of 185 GW self-reported on-site power is non-parallel backup.'
+      };
+
+      function setLang(lang, updateUrl) {
+        lang = lang === 'en' ? 'en' : 'ko';
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        blocks.forEach(function (block) {
+          block.hidden = block.getAttribute('data-lang-block') !== lang;
+        });
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+        if (ogTitle) ogTitle.setAttribute('content', ogTitles[lang]);
+        if (ogDesc) ogDesc.setAttribute('content', ogDescriptions[lang]);
+        if (updateUrl && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      setLang(params.get('lang') === 'en' ? 'en' : 'ko', false);
+
+      window.addEventListener('popstate', function () {
+        var p = new URLSearchParams(window.location.search);
+        setLang(p.get('lang') === 'en' ? 'en' : 'ko', false);
+      });
+    })();
+  </script>
+</body>
+</html>
