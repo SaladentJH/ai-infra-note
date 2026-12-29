@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 칩 병목은 GPU가 아니라 메모리 노광기? — 전 세계 EUV 8.66%를 먹는 엔비디아와 HBM의 숨은 몫 | AI 인프라 노트</title>
+  <meta name="description" content="Epoch AI(2026-12-22) 보고서와 ASML Q3 2026 실적 콜, SK하이닉스 HBM4E 8단 조기 양산 발표를 1차 출처로 대조해 엔비디아 AI 칩이 끌어다 쓰는 전 세계 EUV 노광 용량과 HBM 병목 구조를 분석합니다.">
+  <link rel="canonical" href="https://saladentjh.github.io/ai-infra-note/posts/012-nvidia-euv-capacity-hbm-bottleneck.html">
+  <link rel="alternate" hreflang="ko" href="https://saladentjh.github.io/ai-infra-note/posts/012-nvidia-euv-capacity-hbm-bottleneck.html">
+  <link rel="alternate" hreflang="en" href="https://saladentjh.github.io/ai-infra-note/posts/012-nvidia-euv-capacity-hbm-bottleneck.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://saladentjh.github.io/ai-infra-note/posts/012-nvidia-euv-capacity-hbm-bottleneck.html">
+  <meta property="og:title" content="AI 칩 병목은 GPU가 아니라 메모리 노광기? — 전 세계 EUV 8.66%를 먹는 엔비디아와 HBM의 숨은 몫">
+  <meta property="og:description" content="2027 Q2 엔비디아의 전 세계 EUV 점유율 전망 8.66%, 그중 58%는 로직 GPU가 아닌 HBM 메모리 몫이다. 마이크론 DUV(0.63회) vs 삼성 EUV(2.21회) 3.5배 격차와 ASML 공급 한계를 짚는다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saladentjh.github.io/ai-infra-note/posts/012-nvidia-euv-capacity-hbm-bottleneck.html">
+  <meta property="og:image" content="https://saladentjh.github.io/ai-infra-note/assets/images/issue-012/card1.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark">⚡</span>
+        <span>AI 인프라 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../">홈</a>
+        <a href="../#posts">글</a>
+        <a href="../about.html">소개</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">인스타</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="article">
+      <div class="lang-bar" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <div class="lang-block" data-lang-block="ko" lang="ko">
+        <div class="breadcrumb"><a href="../">AI 인프라 노트</a> / 반도체 · EUV · HBM</div>
+
+        <header class="article-header">
+          <div class="meta">2026.12.29 · 반도체 · EUV · HBM 공급망 · 읽는 시간 약 6분</div>
+          <h1>AI 칩 병목은 GPU가 아니라 메모리 노광기? — 전 세계 EUV 8.66%를 먹는 엔비디아와 HBM의 숨은 몫</h1>
+          <p class="dek">AI 칩이 모자랄 때 흔히 TSMC 파운드리나 GPU 설계 라인을 먼저 떠올린다. 하지만 Epoch AI가 공개한 EUV 노광 설비 점유율 분석을 뜯어보면, 2027년 2분기 엔비디아 AI 칩이 끌어다 쓸 전 세계 EUV 용량(8.66%) 가운데 절반이 넘는 58%가 로직 GPU가 아니라 HBM 메모리 몫이다.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-012/card1.jpg" alt="AI 칩 병목은 GPU가 아니라 메모리 노광기? ASML EUV 장비와 300mm 웨이퍼 표지 카드" width="1080" height="1350">
+            <figcaption>전 세계 극자외선(EUV) 노광 장비는 네덜란드 ASML 한 곳이 독점 공급한다. 2026년 기준 엔비디아 AI 칩 노광의 58%는 HBM 메모리 공정에 들어간다.</figcaption>
+          </figure>
+
+          <p>2026년 12월 28일 Tom’s Hardware 등 외신이 일제히 조명한 Epoch AI 분석(12월 22일 발간)은 AI 반도체 병목의 무게 중심이 어디로 옮겨 가고 있는지 숫자로 보여준다.</p>
+
+          <p>핵심은 간단하다. 엔비디아 칩 하나를 찍는 데 필요한 극자외선(EUV) 노광 횟수가 3년 새 <strong>17배</strong> 불어났고, 그 증가분의 대부분을 <strong>HBM 메모리</strong>가 잡아먹고 있다는 것이다.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 한눈에 보기</p>
+            <ul>
+              <li><strong>점유율 추이</strong> — 전 세계 EUV 용량 중 엔비디아 비중: 2023 Q4 <strong>1.16%</strong> → 2025 Q4 <strong>6.16%</strong> → 2026 Q1 <strong>6.78%</strong> → 2027 Q2 전망 <strong>8.66%</strong>(구간 6.40~11.60%).</li>
+              <li><strong>노광 횟수 폭증</strong> — 2026년 <strong>1,260만 회</strong>(10.8~14.7M)로 2023년 <strong>73만 회</strong>(0.53~0.96M)의 17배. 2026년 수요 증가율 <strong>+72%</strong> vs 전 세계 설비 <strong>+25%</strong>.</li>
+              <li><strong>진짜 주범은 HBM</strong> — 2023년엔 엔비디아 노광의 <strong>2%</strong>에 불과했던 메모리 비중이 2025년 55%, 2026년 <strong>58%</strong>(구간 44~66%)로 뛰었다.</li>
+              <li><strong>제조사별 3.5배 격차</strong> — 같은 B300 1개라도 DUV만 쓰는 마이크론 HBM은 <strong>0.63회</strong>, EUV 4~7개 층을 쓰는 삼성 HBM은 <strong>2.21회</strong>가 필요하다.</li>
+              <li><strong>ASML 공급 한계</strong> — 2026년 low-NA EUV 약 65대(+50%), 2027년 +30% 증설에도 ASML은 <strong>“2027~2028년 고객 수요를 완전히 충족하지 못할 것”</strong>이라고 공식화했다.</li>
+            </ul>
+          </div>
+
+          <h2>📊 전 세계 EUV, 어디로 빨려 들어가나?</h2>
+
+          <p>Epoch AI는 2023년 4분기부터 2027년 2분기까지 엔비디아 주요 AI 칩(H100·B200·B300·루빈)의 출하량·웨이퍼·수율·층수 가정을 묶어, ASML이 공급한 전 세계 EUV 설비 가동 능력 대비 점유율을 계산했다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card2.jpg" alt="2023 Q4 1.16%, 2025 Q4 6.16%, 2026 Q1 6.78%, 2027 Q2 전망 8.66% 로직 GPU 대 HBM 메모리 비중 누적 막대그래프" width="1080" height="1350">
+            <figcaption>로직 GPU 비중은 완만하게 늘었지만, HBM 메모리 몫이 폭발하며 2027 Q2 전망치 8.66% 가운데 5.03%p(로직 3.63%p)를 차지한다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>2023 Q4</strong> — 전체 <strong>1.16%</strong> (로직 1.14%p · HBM 0.03%p). H100(80GB)은 HBM3 공정에 EUV를 거의 쓰지 않았다.</li>
+            <li><strong>2025 Q4 ~ 2026 Q1</strong> — <strong>6.16% → 6.78%</strong>로 급등. 2026년 연간 노광 수요 증가율(+72%)이 전 세계 EUV 설비 증가 속도(+24~25%)를 크게 앞질렀다.</li>
+            <li><strong>2027 Q2 전망</strong> — <strong>8.66%</strong> (로직 3.63%p · HBM 5.03%p). 추정 구간은 6.40~11.60%다.</li>
+            <li><strong>2026년 연간 물량</strong> — 2023년 73만 회에서 2026년 <strong>1,260만 회</strong>로 17배 증가했다.</li>
+          </ul>
+
+          <h2>🔬 같은 AI 칩인데 노광기 부담 3.5배 차이?</h2>
+
+          <p>가장 흥미로운 대목은 같은 GPU를 쓰더라도 <strong>어떤 회사의 HBM을 얹느냐</strong>에 따라 노광기 소모량이 3.5배까지 벌어진다는 점이다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card3.jpg" alt="B300 1개당 EUV 노광 횟수: 마이크론 HBM 0.63회(DUV 전용) vs 삼성 HBM 2.21회(EUV 4~7층), 3.5배 차이" width="1080" height="1350">
+            <figcaption>Epoch AI는 SK하이닉스·삼성의 HBM3E·HBM4를 EUV 4~7개 층 공정으로, 마이크론 HBM은 DUV 전용 공정으로 가정해 B300 1개당 EUV 소모량을 비교했다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>마이크론 HBM (DUV 전용)</strong> — B300 1개당 EUV 노광 <strong>0.63회</strong>. HBM 쪽에 EUV를 쓰지 않고 기존 DUV(심자외선)로만 패턴을 찍기 때문이다.</li>
+            <li><strong>삼성 HBM (EUV 4~7층)</strong> — B300 1개당 EUV 노광 <strong>2.21회</strong>. SK하이닉스·삼성의 HBM3E·HBM4는 4~7개 층을 EUV로 찍어 B300·루빈(288GB)의 메모리 비중이 <strong>54~59%</strong>에 이른다.</li>
+            <li><strong>SK하이닉스 HBM4E 8단 조기 양산의 뜻</strong> — 12월 27일 SK하이닉스가 1c DRAM 기반 HBM4E 8단(32GB, 핀당 16Gbps+, 전력효율 +20%↑) 조기 양산을 발표한 것도 같은 맥락이다. 한정된 EUV 웨이퍼에서 12단 대신 8단으로 쌓으면 <strong>같은 웨이퍼로 스택을 1.5배 더 공급</strong>할 수 있다.</li>
+          </ul>
+
+          <h2>⚠️ 이 숫자, 그대로 믿기 전에 볼 4가지</h2>
+
+          <p>인프라·반도체 수치를 볼 때는 헤드라인 숫자만큼이나 가정과 분모를 같이 따져야 한다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card4.jpg" alt="HBM 비중 추정 범위 44~66%(중앙값 58%)와 주의점 4가지: 수율 비공개, 엔비디아 단일 기준, 전체 설비 분모, 2027년 변수" width="1080" height="1350">
+            <figcaption>수율·층수 가정을 바꾸면 2026년 HBM 비중은 44~66% 사이에서 움직인다. 엔비디아만 집계한 수치라 실제 체감 병목은 더 클 수 있다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>① 수율·층수 비공개</strong> — 삼성·SK하이닉스·TSMC는 실제 EUV 층수와 수율을 공개하지 않는다. Epoch AI도 로직 수율 44~93%, HBM 수율 50~80% 범위를 가정해 <strong>44~66%(중앙값 58%)</strong>라는 추정 구간을 함께 제시했다.</li>
+            <li><strong>② 엔비디아 단일 기준</strong> — AMD·구글 TPU·AWS 트레이니움·애플 등 다른 최첨단 칩은 빠진 숫자다. 전체 AI 칩이 끌어다 쓰는 실제 EUV 점유율은 8.66%보다 더 크다.</li>
+            <li><strong>③ 전체 설비 분모</strong> — 8.66%는 전 세계 ASML EUV 전체 설비가 분모다. 실제로 AI 칩 물량이 쏠리는 곳은 <strong>TSMC·SK하이닉스·삼성 3사</strong>가 보유한 최첨단 라인이라, 해당 공장 안에서 체감하는 병목은 훨씬 빡빡하다.</li>
+            <li><strong>④ 2027년 마이크론 변수</strong> — 마이크론도 HBM4E 세대부터 EUV 도입을 검토하고 있다. DUV 전용이라는 ‘완충 장치’가 사라지면 전 세계 EUV 수요 곡선은 한 번 더 가팔라질 수 있다.</li>
+          </ul>
+
+          <h2>🧭 앞으로 볼 핵심 체크포인트 3가지</h2>
+
+          <p>ASML은 2026년 Q3 실적 콜(10월 14일)에서 올해 low-NA EUV 출하를 약 <strong>65대</strong>(전년 44대 대비 +50%)로 잡고, 2027년 +30% 증설 계획과 함께 차세대 <strong>NXE:3800F(260wph, 기존 3800E는 230wph)</strong>의 2027년 초 소량 도입을 예고했다. 그럼에도 CEO와 CFO는 2027~2028년 계획 공급량만으로 고객 수요를 다 맞추지 못할 것이라고 못 박았다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card5.jpg" alt="앞으로 볼 핵심 체크포인트 3가지: ASML 공급 속도, 8단 vs 12단 믹스, 빅테크 LTA와 단가" width="1080" height="1350">
+            <figcaption>2027년 실적 시즌마다 점검할 세 가지 변수. 장비 출하 속도, 스택 단수 믹스, 선수금 기반 장기계약(LTA) 단가다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>01. ASML 공급 속도</strong> — 2027년 +30% 계획이 차질 없이 이행되는지, NXE:3800F(260wph) 실제 출하와 2028년 ‘+30% 초과 증설’ 결정 시점.</li>
+            <li><strong>02. 8단 vs 12단 믹스</strong> — SK하이닉스 HBM4E 8단 조기 양산이 공급 부족을 얼마나 덜어낼지, 고객사들이 12단·16단 고적층 비중을 얼마나 유지할지.</li>
+            <li><strong>03. 빅테크 LTA와 단가</strong> — 하이퍼스케일러의 선급금·장기계약(LTA)이 장비·메모리 증설 속도를 앞지를지. 공급이 막히면 결국 단가와 리드타임이 AI 데이터센터 구축 비용으로 되돌아온다.</li>
+          </ul>
+
+          <div class="disclaimer">
+            <p><strong>면책 안내</strong> — 이 글은 1차 출처 자료를 바탕으로 AI 인프라 구조를 정리한 정보성 콘텐츠이며, 특정 종목의 매수·매도 권유가 아닙니다.</p>
+          </div>
+
+          <section class="sources">
+            <h3>출처</h3>
+            <ul>
+              <li><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI, “How much of the world's EUV capacity goes to Nvidia chips?” (2026-12-22)</a></li>
+              <li><a href="https://investor.asml.com/static-files/1b28fd8d-b513-476a-85a3-58f046d8a1df" target="_blank" rel="noopener">ASML Holding N.V., Q3 2026 Financial Results Press Release &amp; Earnings Call Transcript (2026-10-14)</a></li>
+              <li>Tom's Hardware, Epoch AI Nvidia EUV Capacity Share Coverage (2026-12-28)</li>
+              <li>SK hynix Newsroom, HBM4E 8-Hi (32GB) Early Mass Production Announcement (2026-12-27)</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+
+      <div class="lang-block" data-lang-block="en" lang="en" hidden>
+        <div class="breadcrumb"><a href="../">AI Infra Note</a> / Semiconductors · EUV · HBM</div>
+
+        <header class="article-header">
+          <div class="meta">Dec 29, 2026 · Semiconductors · EUV · HBM Supply Chain · ~6 min read</div>
+          <h1>Is the AI Chip Bottleneck Memory Lithography, Not GPUs? — Nvidia’s 8.66% Share of Global EUV Capacity and HBM’s Hidden Toll</h1>
+          <p class="dek">When AI chips fall short, people look first at foundry logic lines. Yet Epoch AI’s EUV capacity estimate shows that by Q2 2027, Nvidia’s share of global EUV lithography will reach 8.66% — and roughly 58% of those exposures go to HBM memory, not the GPU die itself.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-012/card1.jpg" alt="Is the AI chip bottleneck memory lithography, not GPUs? ASML EUV tool and 300mm wafer cover card" width="1080" height="1350">
+            <figcaption>ASML holds a monopoly on extreme ultraviolet (EUV) lithography systems. In 2026, an estimated 58% of EUV exposures for Nvidia AI chips go to HBM memory layers.</figcaption>
+          </figure>
+
+          <p>Coverage on December 28, 2026 from outlets such as Tom’s Hardware highlighted an Epoch AI data insight published December 22 measuring how much of the world’s EUV lithography capacity is absorbed by Nvidia’s AI chips.</p>
+
+          <p>The headline takeaway is straightforward: total EUV exposures needed for Nvidia chips grew <strong>17×</strong> in three years, and <strong>HBM memory</strong> now accounts for more than half of that toll.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 Key Takeaways</p>
+            <ul>
+              <li><strong>Global EUV share</strong> — Nvidia’s share of worldwide EUV capacity rose from <strong>1.16%</strong> (Q4 2023) to <strong>6.16%</strong> (Q4 2025), <strong>6.78%</strong> (Q1 2026), and is projected at <strong>8.66%</strong> by Q2 2027 (range: 6.40–11.60%).</li>
+              <li><strong>17× jump in exposures</strong> — From <strong>0.73M</strong> exposures in 2023 (0.53–0.96M) to <strong>12.6M</strong> in 2026 (10.8–14.7M), with 2026 demand rising <strong>+72%</strong> versus <strong>~25%</strong> global tool-capacity growth.</li>
+              <li><strong>HBM drives the load</strong> — Memory’s share of Nvidia’s EUV exposures jumped from <strong>~2%</strong> in 2023 to <strong>55%</strong> in 2025 and <strong>58%</strong> in 2026 (uncertainty range: 44–66%).</li>
+              <li><strong>3.5× gap by supplier</strong> — One B300 requires <strong>0.63</strong> EUV exposures with Micron HBM (DUV-only) versus <strong>2.21</strong> with Samsung HBM (4–7 EUV layers).</li>
+              <li><strong>ASML supply limit</strong> — Despite ramping low-NA EUV output to ~65 tools in 2026 (+50% YoY) and targeting +30% in 2027, ASML stated planned 2027–2028 output <strong>“will not fully meet the demand of our customers.”</strong></li>
+            </ul>
+          </div>
+
+          <h2>📊 Where Is Global EUV Capacity Going?</h2>
+
+          <p>Epoch AI combined shipment estimates, wafer assumptions, yields, and EUV layer counts across H100, B200, B300, and Rubin to measure Nvidia’s share of the global installed EUV base from Q4 2023 through Q2 2027.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card2.jpg" alt="Stacked bar chart of Nvidia's global EUV share rising from 1.16% in Q4 2023 to 8.66% in Q2 2027, split between logic GPU and HBM memory" width="1080" height="1350">
+            <figcaption>Logic GPU growth has been steady, while HBM layers surged to represent 5.03 percentage points of the projected 8.66% share in Q2 2027 (logic: 3.63pp).</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Q4 2023</strong> — <strong>1.16%</strong> total (logic 1.14pp, HBM 0.03pp). H100 (80GB) used minimal EUV on its HBM3 stacks.</li>
+            <li><strong>Q4 2025 – Q1 2026</strong> — Jumped to <strong>6.16% → 6.78%</strong>, with 2026 exposure demand (+72%) sharply outpacing global EUV capacity growth (+24–25%).</li>
+            <li><strong>Q2 2027 projection</strong> — <strong>8.66%</strong> total (logic 3.63pp, HBM 5.03pp), within a 6.40–11.60% range.</li>
+            <li><strong>2026 annual volume</strong> — <strong>12.6M</strong> exposures, 17× higher than 2023’s 0.73M.</li>
+          </ul>
+
+          <h2>🔬 Why Does One AI Chip Vary 3.5× in Lithography Load?</h2>
+
+          <p>The sharpest contrast appears inside the same GPU package: the lithography burden swings 3.5× depending on which vendor supplies the HBM.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card3.jpg" alt="Comparison of B300 EUV exposures per unit: Micron HBM 0.63 (DUV-only) vs Samsung HBM 2.21 (4-7 EUV layers)" width="1080" height="1350">
+            <figcaption>Epoch AI models SK hynix and Samsung HBM3E/HBM4 with 4–7 EUV layers, while Micron patterns its HBM with DUV alone.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Micron HBM (DUV-only)</strong> — <strong>0.63</strong> EUV exposures per B300, as its HBM layers avoid EUV tools.</li>
+            <li><strong>Samsung HBM (4–7 EUV layers)</strong> — <strong>2.21</strong> EUV exposures per B300. Because SK hynix and Samsung pattern 4–7 EUV layers on HBM3E/HBM4, memory drives <strong>54–59%</strong> of EUV demand for B300 and Rubin (288GB) packages.</li>
+            <li><strong>Why SK hynix accelerated 8-Hi HBM4E</strong> — On December 27, SK hynix announced early mass production of 8-Hi (32GB) HBM4E on 1c DRAM (16Gbps+, +20% power efficiency). Building 8-Hi stacks instead of 12-Hi yields <strong>1.5× more stacks per wafer</strong> on constrained EUV capacity.</li>
+          </ul>
+
+          <h2>⚠️ Four Caveats Before Taking 8.66% at Face Value</h2>
+
+          <figure>
+            <img src="../assets/images/issue-012/card4.jpg" alt="HBM share uncertainty bar 44-66% (median 58%) and four analytical caveats" width="1080" height="1350">
+            <figcaption>Varying yield and layer assumptions moves HBM’s 2026 share between 44% and 66%. Because non-Nvidia chips are excluded, the real AI bottleneck is tighter.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>1. Undisclosed yields &amp; layers</strong> — Samsung, SK hynix, and TSMC do not disclose exact EUV layers or yields; Epoch AI’s model assumes 44–93% logic yield and 50–80% HBM yield (44–66% HBM share, median 58%).</li>
+            <li><strong>2. Nvidia only</strong> — AMD, Google TPU, AWS Trainium, and Apple silicon are excluded, so total leading-edge AI EUV consumption is higher.</li>
+            <li><strong>3. Global denominator</strong> — 8.66% is measured against all ASML EUV tools worldwide. Because leading-edge AI demand concentrates at TSMC, SK hynix, and Samsung, local fab utilization is far tighter.</li>
+            <li><strong>4. Micron’s 2027 shift</strong> — If Micron adopts EUV starting with HBM4E, the DUV-only buffer disappears and aggregate EUV demand steepens further.</li>
+          </ul>
+
+          <h2>🧭 Three Checkpoints for 2027</h2>
+
+          <p>On its Q3 2026 earnings call (October 14), ASML projected ~<strong>65</strong> low-NA EUV shipments in 2026 (up ~50% from 44 in 2025), a +30% capacity target for 2027, and early low-volume introduction of the <strong>NXE:3800F (260 wph vs 230 wph on 3800E)</strong> in early 2027 — yet warned current 2027–2028 plans will not fully satisfy customer demand.</p>
+
+          <figure>
+            <img src="../assets/images/issue-012/card5.jpg" alt="Three checkpoints: ASML supply pace, 8-Hi vs 12-Hi mix, and Big Tech LTAs and pricing" width="1080" height="1350">
+            <figcaption>Three indicators to track across 2027 earnings seasons: ASML tool ramps, stack-height mix, and prepayment-backed LTAs.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>01. ASML output ramp</strong> — Execution on +30% 2027 capacity, NXE:3800F (260 wph) deliveries, and whether 2028 expands beyond +30%.</li>
+            <li><strong>02. 8-Hi vs 12-Hi mix</strong> — How much relief SK hynix’s 8-Hi HBM4E brings while hyperscalers still push for 12-Hi/16-Hi density.</li>
+            <li><strong>03. Big Tech LTAs &amp; pricing</strong> — Whether prepayment contracts outrun equipment and memory expansion, feeding higher unit prices and lead times into AI data center capex.</li>
+          </ul>
+
+          <div class="disclaimer">
+            <p><strong>Disclaimer</strong> — This article summarizes AI infrastructure structures from primary sources for informational purposes only and is not investment advice.</p>
+          </div>
+
+          <section class="sources">
+            <h3>Sources</h3>
+            <ul>
+              <li><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI, “How much of the world's EUV capacity goes to Nvidia chips?” (Dec 22, 2026)</a></li>
+              <li><a href="https://investor.asml.com/static-files/1b28fd8d-b513-476a-85a3-58f046d8a1df" target="_blank" rel="noopener">ASML Holding N.V., Q3 2026 Financial Results Press Release &amp; Earnings Call Transcript (Oct 14, 2026)</a></li>
+              <li>Tom's Hardware, Epoch AI Nvidia EUV Capacity Share Coverage (Dec 28, 2026)</li>
+              <li>SK hynix Newsroom, HBM4E 8-Hi (32GB) Early Mass Production Announcement (Dec 27, 2026)</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 AI 인프라 노트 · @ai.infra.note</span>
+      <nav aria-label="하단 메뉴">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-btn');
+      var blocks = document.querySelectorAll('.lang-block');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+
+      var titles = {
+        ko: 'AI 칩 병목은 GPU가 아니라 메모리 노광기? — 전 세계 EUV 8.66%를 먹는 엔비디아와 HBM의 숨은 몫 | AI 인프라 노트',
+        en: "Is the AI Chip Bottleneck Memory Lithography, Not GPUs? — Nvidia's 8.66% Share of Global EUV Capacity and HBM's Hidden Toll | AI Infra Note"
+      };
+      var descriptions = {
+        ko: 'Epoch AI(2026-12-22) 보고서와 ASML Q3 2026 실적 콜, SK하이닉스 HBM4E 8단 조기 양산 발표를 1차 출처로 대조해 엔비디아 AI 칩이 끌어다 쓰는 전 세계 EUV 노광 용량과 HBM 병목 구조를 분석합니다.',
+        en: 'Cross-checking Epoch AI (Dec 22, 2026), ASML Q3 2026 earnings call, and SK hynix HBM4E 8-Hi news to unpack how HBM drives 58% of Nvidia EUV lithography demand.'
+      };
+      var ogTitles = {
+        ko: 'AI 칩 병목은 GPU가 아니라 메모리 노광기? — 전 세계 EUV 8.66%를 먹는 엔비디아와 HBM의 숨은 몫',
+        en: "Is the AI Chip Bottleneck Memory Lithography, Not GPUs? — Nvidia's 8.66% Share of Global EUV Capacity and HBM's Hidden Toll"
+      };
+      var ogDescriptions = {
+        ko: '2027 Q2 엔비디아의 전 세계 EUV 점유율 전망 8.66%, 그중 58%는 로직 GPU가 아닌 HBM 메모리 몫이다. 마이크론 DUV(0.63회) vs 삼성 EUV(2.21회) 3.5배 격차와 ASML 공급 한계를 짚는다.',
+        en: 'Nvidia is projected to absorb 8.66% of global EUV capacity by Q2 2027 — 58% for HBM memory. Comparing Micron DUV (0.63) vs Samsung EUV (2.21) and ASML supply limits.'
+      };
+
+      function setLang(lang, updateUrl) {
+        lang = lang === 'en' ? 'en' : 'ko';
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        blocks.forEach(function (block) {
+          block.hidden = block.getAttribute('data-lang-block') !== lang;
+        });
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+        if (ogTitle) ogTitle.setAttribute('content', ogTitles[lang]);
+        if (ogDesc) ogDesc.setAttribute('content', ogDescriptions[lang]);
+        if (updateUrl && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      setLang(params.get('lang') === 'en' ? 'en' : 'ko', false);
+
+      window.addEventListener('popstate', function () {
+        var p = new URLSearchParams(window.location.search);
+        setLang(p.get('lang') === 'en' ? 'en' : 'ko', false);
+      });
+    })();
+  </script>
+</body>
+</html>
