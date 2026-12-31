@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전기 기다리다 지쳐서 발전소를 직접 짓는다고? — NRG 4.3조 원·1.2GW 텍사스 AI 전용 발전소 계약 | AI 인프라 노트</title>
+  <meta name="description" content="미국 전력사 NRG 에너지가 대형 AI 기업과 15년 계약을 맺고 텍사스 도니에 약 4.3조 원($3.2B)·1.2GW 가스발전소를 직접 짓기로 한 구조를 초심자 눈높이로 풀어봅니다.">
+  <link rel="canonical" href="https://saladentjh.github.io/ai-infra-note/posts/014-nrg-texas-byop-gas-plant.html">
+  <link rel="alternate" hreflang="ko" href="https://saladentjh.github.io/ai-infra-note/posts/014-nrg-texas-byop-gas-plant.html">
+  <link rel="alternate" hreflang="en" href="https://saladentjh.github.io/ai-infra-note/posts/014-nrg-texas-byop-gas-plant.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://saladentjh.github.io/ai-infra-note/posts/014-nrg-texas-byop-gas-plant.html">
+  <meta property="og:title" content="전기 기다리다 지쳐서 발전소를 직접 짓는다고? — NRG 4.3조 원 AI 전용 가스발전소">
+  <meta property="og:description" content="식당 손님이 몰려 전기 차례가 밀리자, 뒷마당에 전용 발전기를 짓고 남는 전기 20%는 동네에 나눠 주는 구조. NRG 15년 계약과 2029년 말 가동 목표의 숨은 변수를 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://saladentjh.github.io/ai-infra-note/posts/014-nrg-texas-byop-gas-plant.html">
+  <meta property="og:image" content="https://saladentjh.github.io/ai-infra-note/assets/images/issue-014/card1.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark">⚡</span>
+        <span>AI 인프라 노트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../">홈</a>
+        <a href="../#posts">글</a>
+        <a href="../about.html">소개</a>
+        <a href="https://instagram.com/ai.infra.note" target="_blank" rel="noopener">인스타</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="article">
+      <div class="lang-bar" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <div class="lang-block" data-lang-block="ko" lang="ko">
+        <div class="breadcrumb"><a href="../">AI 인프라 노트</a> / 전력·에너지 · 쉬운 해설</div>
+
+        <header class="article-header">
+          <div class="meta">2026.12.31 · 전력·에너지 · 쉬운 해설 · 읽는 시간 약 4분</div>
+          <h1>전기 기다리다 지쳐서 발전소를 직접 짓는다고? — NRG 4.3조 원·1.2GW 텍사스 AI 전용 발전소 계약</h1>
+          <p class="dek">미국에서 AI 데이터센터가 전기를 끌어 쓰려고 줄을 서다가 너무 오래 걸리자, 아예 옆에 4.3조 원짜리 전용 가스발전소를 직접 짓는 계약이 나왔습니다. NRG 에너지의 첫 ‘자체 발전(Bring Your Own Power)’ 공시와 2029년 말 가동 목표 뒤에 숨은 변수를 쉽게 풀어봅니다.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-014/card1.jpg" alt="전기 기다리다 지쳐서 아예 발전소를 직접 짓는다고? 미국 텍사스 현장 계획 가스발전소와 AI 데이터센터 표지 카드" width="1080" height="1350">
+            <figcaption>미국 텍사스주 도니(Donie) 인근에 계획 중인 1.2GW 가스발전소. 그중 1GW는 AI 데이터센터에, 남는 0.2GW는 텍사스 전력망에 공급됩니다.</figcaption>
+          </figure>
+
+          <p>2026년 12월 30일(현지시각), 미국 전력회사 <strong>NRG 에너지(NRG Energy)</strong>가 미국 증권거래위원회(SEC) 공시와 보도자료로 전날(12월 29일) 체결한 대형 계약을 발표했습니다.</p>
+
+          <p>이름이 공개되지 않은 대형 글로벌 클라우드·AI 기업과 <strong>15년 전기 공급 계약</strong>을 맺고, 텍사스주 도니(Donie) 인근에 약 <strong>32억 달러(약 4.3조 원)</strong>짜리 천연가스 발전소를 짓겠다는 내용입니다. 발표 직후 NRG 주가는 장전 거래(프리마켓)에서 <strong>3.8%</strong> 올랐습니다.</p>
+
+          <p><em>※ 원화 환산은 2026년 12월 30일 원/달러 환율(1달러 ≈ 1,330.86원) 기준 근사치입니다.</em></p>
+
+          <div class="tldr">
+            <p class="tldr-title">💡 먼저, 용어 30초 정리</p>
+            <ul>
+              <li><strong>1.2GW(기가와트)</strong> — 큰 발전소 1기급 크기. 수십만~100만 가구 가까이 쓸 수 있는 아주 큰 전기 양.</li>
+              <li><strong>15년 장기 계약(PPA)</strong> — 전기를 앞으로 15년 동안 정해진 조건으로 사겠다고 미리 약속한 계약.</li>
+              <li><strong>자체 발전(Bring Your Own Power)</strong> — 공용 전력망에서 전기 차례를 기다리는 대신, AI 센터 옆에 자기 몫의 발전소를 직접 마련하는 방식.</li>
+              <li><strong>건식 냉각(dry cooling)</strong> — 발전기 열을 식힐 때 물을 거의 쓰지 않고 바람(공기)으로 식히는 방식. 기존보다 물을 최대 <strong>96%</strong> 아낌.</li>
+              <li><strong>ERCOT</strong> — 텍사스 지역에 전기를 나눠 주고 관리하는 전력망 운영 기관.</li>
+            </ul>
+          </div>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 한눈에 보기 (핵심 숫자 3개)</p>
+            <ul>
+              <li><strong>약 4.3조 원($3.2B)</strong> — 발전소 총 투자금. 데이터센터 건물 짓는 비용은 따로(비공개).</li>
+              <li><strong>1.2GW (15년 계약)</strong> — AI 데이터센터 직결 <strong>1.0GW(약 80%)</strong> + 텍사스 동네 전력망 지원 <strong>0.2GW(약 20%)</strong>.</li>
+              <li><strong>2029년 말 목표</strong> — 1호기 첫 가동 목표 시점(전체 2030년 초). ‘종이 계약’이지 당장 불 켜진 발전소는 아님.</li>
+            </ul>
+          </div>
+
+          <h2>📊 12월 30일, 뭐가 발표됐나?</h2>
+
+          <p>NRG 에너지가 공시한 투자 규모와 수익 기대치를 나란히 놓아 보면, 시장이 왜 장전에서 3.8% 반응했는지 한눈에 보입니다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-014/card2.jpg" alt="12월 30일 발표 핵심 숫자: 4.3조 원 투자금, 15년 계약, 장전 주가 +3.8%" width="1080" height="1350">
+            <figcaption>터빈·장비는 GE Vernova, 시공은 Kiewit 자회사 TIC와 함께하는 합작 구조를 활용합니다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>예상 연간 실적(완전 가동 시 회사 추정치)</strong> — 조정 영업이익(EBITDA) 약 <strong>5억 달러(약 6,650억 원)</strong>, 성장 투자 전 잉여현금흐름 약 <strong>3.75억 달러(약 5,000억 원)</strong>.</li>
+            <li><strong>목표 수익률</strong> — 세전 비레버리지 기준 연 <strong>12~15%</strong> 목표.</li>
+            <li><strong>주주환원 유지</strong> — 2026~2027년 총 <strong>30억 달러(약 4조 원)</strong> 자사주 매입 계획은 그대로 유지($1B 가속 매입 곧 착수).</li>
+            <li><strong>추가 협상</strong> — 같은 고객과 텍사스 다른 부지에서 <strong>2.4GW(이번 계약의 2배 규모)</strong> 프로젝트도 논의 중(확정 아님).</li>
+          </ul>
+
+          <h2>🏪 일상 비유: 식당 뒷마당에 전용 발전기!</h2>
+
+          <p>이 구조를 가장 쉽게 이해하는 비유는 <strong>“동네에 대형 식당이 몰려 전기·수도 차례가 끝없이 밀리자, 아예 뒷마당에 전용 발전기를 짓고 남는 전기 20%는 동네에도 나눠 주는 셈”</strong>입니다.</p>
+
+          <figure>
+            <img src="../assets/images/issue-014/card3.jpg" alt="식당 뒷마당 전용 발전기 비유와 1.2GW 전력 분배 구조도: AI 센터 1.0GW, 동네 전력망 0.2GW, 물 사용량 최대 96% 절감" width="1080" height="1350">
+            <figcaption>전체 1.2GW 중 80%(1.0GW)는 AI 데이터센터가 쓰고, 나머지 20%(0.2GW)는 텍사스 전력망(ERCOT)으로 보냅니다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>왜 이렇게까지 하나?</strong> — 미국 전역에서 데이터센터가 한꺼번에 전기를 신청하면서 전력망 연결 대기 줄이 몇 년씩 밀렸기 때문입니다.</li>
+            <li><strong>왜 20%를 남기나?</strong> — 지역 주민과 전력망 반발을 줄이려면 “우리만 쓰는 게 아니라 동네 전기 안정에도 보탬이 된다”는 조건이 필요하기 때문입니다.</li>
+            <li><strong>물은 얼마나 아끼나?</strong> — 텍사스는 물 부족 걱정이 큰 지역이라, 물 대신 바람으로 식히는 <strong>건식 냉각</strong>으로 물 사용량을 최대 <strong>96%</strong> 줄이겠다고 밝혔습니다.</li>
+          </ul>
+
+          <h2>⚠️ 계약은 했는데, 걸림돌도 커요</h2>
+
+          <p>뉴스 제목만 보면 내일 당장 전기가 들어올 것 같지만, 공시 원문에는 아직 풀리지 않은 변수가 적지 않습니다. <strong>계획과 완공은 완전히 다릅니다.</strong></p>
+
+          <figure>
+            <img src="../assets/images/issue-014/card4.jpg" alt="기대하는 점 대 남아 있는 변수 2열 비교표: 2029년 말 가동 목표, 승인 중단 공약, 금리 5%대, 고객사 비공개" width="1080" height="1350">
+            <figcaption>가동 목표는 2029년 말~2030년 초이며, 최종 투자 결정(FID)과 고객사 이름은 아직 공개되지 않았습니다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>정치·규제 변수</strong> — 텍사스에서는 전기요금 상승과 전력망 부담 탓에 데이터센터 반대 여론이 커졌습니다. 지나 히노호사(Gina Hinojosa) 주지사 당선인은 <strong>신규 데이터센터 승인 중단</strong>을 공약했고, 퇴임하는 그레그 애벗 주지사도 2026년 8월 <strong>75MW 이상 신규 연결을 일시 중단</strong>하고 감사를 지시했습니다(ERCOT는 2027년 1월 검토 재개 예고).</li>
+            <li><strong>비공개 조건</strong> — 최종 투자 결정(FID) 완료 여부, 인허가·재원조달·착공 일정, 계약 해지 조건, 고객사 이름은 아직 비공개입니다.</li>
+            <li><strong>고금리 부담</strong> — 같은 날(12월 30일) 공개된 12월 FOMC 의사록이 추가 금리 인상 쪽으로 매파적이었고, 미 10년물 국채금리는 <strong>5.06%</strong> 수준입니다. 완공까지 3년 넘게 걸리는 대형 발전소는 이자 비용 변수가 큽니다.</li>
+          </ul>
+
+          <h2>📋 앞으로 볼 것 3가지</h2>
+
+          <figure>
+            <img src="../assets/images/issue-014/card5.jpg" alt="앞으로 볼 것 3가지 체크리스트: 2027년 1월 신규 연결 중단 해제 여부, 고객사·최종 투자 승인, 추가 2.4GW 성사 여부" width="1080" height="1350">
+            <figcaption>전기 없는 AI는 못 돌아갑니다. 이제는 칩 경쟁만큼이나 ‘전기 직접 확보’와 ‘실제 인허가 통과’가 핵심 변수입니다.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>1. 2027년 1월 텍사스 정책</strong> — ERCOT의 신규 연결 감사 검토가 재개된 뒤, 실제 연결 중단이 풀릴지 강화될지 확인해야 합니다.</li>
+            <li><strong>2. 고객사 이름 &amp; 최종 투자 승인</strong> — 베일에 싸인 투자적격 AI 기업이 누구인지, 최종 투자 결정(FID)과 착공이 언제 확정되는지 봐야 합니다.</li>
+            <li><strong>3. 추가 2.4GW 협상</strong> — 이번 1.2GW의 두 배 규모인 별도 부지 협상이 실제 계약으로 이어지는지가 ‘자체 발전’ 유행의 확산 속도를 가를 신호입니다.</li>
+          </ul>
+
+          <section class="sources">
+            <h2>출처</h2>
+            <ol>
+              <li><a href="https://www.nrg.com/en/about/newsroom/2026/46251" target="_blank" rel="noopener">NRG Energy Official Newsroom — First Bring-Your-Own-Power Agreement (2026-12-30)</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm" target="_blank" rel="noopener">U.S. SEC Form 8-K Filing — NRG Energy (2026-12-29/30)</a></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/nrg-energy-to-build-3point2-billion-texas-plant-under-15-year-ai-hyperscaler-deal.html" target="_blank" rel="noopener">CNBC / Reuters — NRG Energy to build $3.2B Texas plant under 15-year AI deal (2026-12-30)</a></li>
+              <li><a href="https://www.powermag.com/nrg-energys-first-bring-your-own-power-gas-fired-plant-to-supply-ai-hyperscaler-in-texas/" target="_blank" rel="noopener">POWER Magazine — NRG’s First BYOP Gas-Fired Plant in Texas (2026-12-30)</a></li>
+              <li><a href="https://datacenterfeed.com/article/nrg-signs-hyperscaler-power-agreement-donie-texas-gas-plant-december-2026" target="_blank" rel="noopener">DataCenterFeed — Donie, Texas 1.2GW Gas Plant Analysis (2026-12-30)</a></li>
+            </ol>
+          </section>
+
+          <p class="disclaimer">이 글은 공개된 공시와 보도를 바탕으로 작성한 정보·해설 콘텐츠이며, 특정 종목이나 자산의 투자 권유가 아닙니다. 모든 계획·수익 추정치는 인허가·착공·금리 등 변수에 따라 달라질 수 있습니다.</p>
+        </article>
+      </div>
+
+      <div class="lang-block" data-lang-block="en" lang="en" hidden>
+        <div class="breadcrumb"><a href="../">AI Infra Note</a> / Power &amp; Energy · Plain-English Explainer</div>
+
+        <header class="article-header">
+          <div class="meta">Dec 31, 2026 · Power &amp; Energy · 4 min read</div>
+          <h1>Tired of Waiting for the Grid, Building a $3.2B Power Plant Next Door — Inside NRG’s 1.2GW Texas AI Deal</h1>
+          <p class="dek">As grid queues stretch for years, NRG Energy signed its first 15-year “Bring Your Own Power” deal to build a $3.2B, 1.2GW natural gas plant in Texas for an unnamed AI hyperscaler. Think of a busy restaurant installing its own backyard generator—and sharing 20% with the neighborhood.</p>
+        </header>
+
+        <article class="article-body">
+          <figure>
+            <img src="../assets/images/issue-014/card1.jpg" alt="NRG Texas 1.2GW gas power plant beside an AI data center campus" width="1080" height="1350">
+            <figcaption>Proposed 1.2GW gas plant near Donie, Texas: 1.0GW dedicated to the AI data center, 0.2GW back to the Texas ERCOT grid.</figcaption>
+          </figure>
+
+          <p>On December 30, 2026, U.S. power generator <strong>NRG Energy</strong> disclosed in an SEC Form 8-K that it had signed a <strong>15-year power purchase agreement (PPA)</strong> the day before with an unnamed investment-grade global cloud and AI hyperscaler.</p>
+
+          <p>Under the plan, NRG will build a <strong>$3.2 billion</strong>, <strong>1.2GW</strong> combined-cycle natural gas plant near Donie, Texas. NRG shares jumped <strong>3.8%</strong> in premarket trading after the announcement.</p>
+
+          <div class="tldr">
+            <p class="tldr-title">💡 30-Second Glossary</p>
+            <ul>
+              <li><strong>1.2GW (gigawatt)</strong> — Roughly one large power plant, enough to power hundreds of thousands to near a million homes.</li>
+              <li><strong>15-year PPA</strong> — A long-term contract locking in who buys the electricity and under what terms for 15 years.</li>
+              <li><strong>Bring Your Own Power (BYOP)</strong> — Instead of waiting years in the public grid queue, building dedicated generation right next to the data center.</li>
+              <li><strong>Dry cooling</strong> — Cooling turbines with air instead of water, cutting water use by up to <strong>96%</strong>.</li>
+              <li><strong>ERCOT</strong> — The grid operator managing electricity across most of Texas.</li>
+            </ul>
+          </div>
+
+          <div class="tldr">
+            <p class="tldr-title">📌 Three Numbers to Know</p>
+            <ul>
+              <li><strong>$3.2B</strong> — Estimated power plant capex (excluding the data center building itself).</li>
+              <li><strong>1.0GW / 0.2GW</strong> — 80% goes straight to the AI campus; 20% feeds the public Texas grid.</li>
+              <li><strong>Late 2029 target</strong> — First unit online target (full capacity early 2030). A signed plan is not yet a running plant.</li>
+            </ul>
+          </div>
+
+          <h2>📊 What NRG Announced</h2>
+
+          <figure>
+            <img src="../assets/images/issue-014/card2.jpg" alt="Key deal numbers: $3.2B investment, 15-year term, +3.8% premarket stock move" width="1080" height="1350">
+            <figcaption>NRG is tapping GE Vernova turbines and TIC (a Kiewit subsidiary) for construction.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Expected steady-state annual contribution</strong> — Roughly <strong>$500M</strong> adjusted EBITDA and <strong>$375M</strong> free cash flow before growth investment (12–15% pre-tax unlevered IRR target).</li>
+            <li><strong>Buybacks unchanged</strong> — NRG kept its <strong>$3B</strong> 2026–2027 share repurchase plan intact, including a $1B accelerated buyback starting soon.</li>
+            <li><strong>Potential follow-on</strong> — Talks are underway with the same customer for an additional <strong>2.4GW</strong> at another Texas site (not finalized).</li>
+          </ul>
+
+          <h2>🏪 The Plain-English Analogy: A Backyard Generator</h2>
+
+          <p>Imagine a booming restaurant district where the city’s power hookup waitlist drags on for years. So the restaurant builds <strong>its own generator in the backyard—and shares 20% of the spare electricity with the block</strong>.</p>
+
+          <figure>
+            <img src="../assets/images/issue-014/card3.jpg" alt="Backyard generator analogy and 1.2GW split diagram" width="1080" height="1350">
+            <figcaption>80% serves the AI campus directly while 20% supports ERCOT grid reliability, with dry cooling cutting water use up to 96%.</figcaption>
+          </figure>
+
+          <h2>⚠️ Signed on Paper ≠ Running on the Grid</h2>
+
+          <figure>
+            <img src="../assets/images/issue-014/card4.jpg" alt="Upside vs open risks comparison table" width="1080" height="1350">
+            <figcaption>Policy backlash in Texas, undisclosed customer identity, and 5% Treasury yields remain real execution risks.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Texas politics &amp; regulation</strong> — Governor-elect Gina Hinojosa campaigned on pausing new data center approvals. Outgoing Gov. Greg Abbott also paused grid interconnections above 75MW for an audit in August 2026 (ERCOT expects review to resume in January 2027).</li>
+            <li><strong>Undisclosed terms</strong> — Customer identity, final investment decision (FID), financing structure, permitting timeline, and termination clauses remain private.</li>
+            <li><strong>Higher-for-longer rates</strong> — With December FOMC minutes leaning hawkish and the 10-year Treasury yield near <strong>5.06%</strong>, financing costs over a 3+ year buildout matter.</li>
+          </ul>
+
+          <h2>📋 Three Things to Watch Next</h2>
+
+          <figure>
+            <img src="../assets/images/issue-014/card5.jpg" alt="Three checkpoints to watch next" width="1080" height="1350">
+            <figcaption>In AI infrastructure, securing real power—and clearing permits—now matters as much as securing chips.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>1. January 2027 ERCOT review</strong> — Whether Texas eases or tightens the pause on large new grid connections.</li>
+            <li><strong>2. Customer reveal &amp; FID</strong> — Who the hyperscaler is and when full financing and construction kick off.</li>
+            <li><strong>3. The extra 2.4GW site</strong> — Whether double-sized follow-on talks convert into a binding contract.</li>
+          </ul>
+
+          <section class="sources">
+            <h2>Sources</h2>
+            <ol>
+              <li><a href="https://www.nrg.com/en/about/newsroom/2026/46251" target="_blank" rel="noopener">NRG Energy Official Newsroom (2026-12-30)</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm" target="_blank" rel="noopener">U.S. SEC Form 8-K — NRG Energy (2026-12-29/30)</a></li>
+              <li><a href="https://www.cnbc.com/2026/12/30/nrg-energy-to-build-3point2-billion-texas-plant-under-15-year-ai-hyperscaler-deal.html" target="_blank" rel="noopener">CNBC / Reuters (2026-12-30)</a></li>
+              <li><a href="https://www.powermag.com/nrg-energys-first-bring-your-own-power-gas-fired-plant-to-supply-ai-hyperscaler-in-texas/" target="_blank" rel="noopener">POWER Magazine (2026-12-30)</a></li>
+              <li><a href="https://datacenterfeed.com/article/nrg-signs-hyperscaler-power-agreement-donie-texas-gas-plant-december-2026" target="_blank" rel="noopener">DataCenterFeed (2026-12-30)</a></li>
+            </ol>
+          </section>
+
+          <p class="disclaimer">This article is informational commentary based on public filings and reporting, not investment advice. All plans, timelines, and earnings projections remain subject to permitting, financing, and macro risks.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 AI 인프라 노트</span>
+      <nav aria-label="하단 메뉴">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-btn');
+      var blocks = document.querySelectorAll('.lang-block');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+
+      var titles = {
+        ko: '전기 기다리다 지쳐서 발전소를 직접 짓는다고? — NRG 4.3조 원·1.2GW 텍사스 AI 전용 발전소 계약 | AI 인프라 노트',
+        en: 'Building a $3.2B Power Plant Next Door — Inside NRG’s 1.2GW Texas AI Deal | AI Infra Note'
+      };
+      var descriptions = {
+        ko: '미국 전력사 NRG 에너지가 대형 AI 기업과 15년 계약을 맺고 텍사스 도니에 약 4.3조 원($3.2B)·1.2GW 가스발전소를 직접 짓기로 한 구조를 초심자 눈높이로 풀어봅니다.',
+        en: 'Inside NRG Energy’s first 15-year Bring Your Own Power deal: $3.2B, 1.2GW in Texas, and the regulatory risks behind a late-2029 target.'
+      };
+      var ogTitles = {
+        ko: '전기 기다리다 지쳐서 발전소를 직접 짓는다고? — NRG 4.3조 원 AI 전용 가스발전소',
+        en: 'Building a $3.2B Power Plant Next Door — NRG’s 1.2GW Texas AI Deal'
+      };
+      var ogDescriptions = {
+        ko: '식당 손님이 몰려 전기 차례가 밀리자, 뒷마당에 전용 발전기를 짓고 남는 전기 20%는 동네에 나눠 주는 구조. NRG 15년 계약과 2029년 말 가동 목표의 숨은 변수를 정리합니다.',
+        en: 'Like a restaurant building its own backyard generator and sharing 20% with the block.'
+      };
+
+      function setLang(lang, updateUrl) {
+        lang = lang === 'en' ? 'en' : 'ko';
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        blocks.forEach(function (block) {
+          block.hidden = block.getAttribute('data-lang-block') !== lang;
+        });
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+        if (ogTitle) ogTitle.setAttribute('content', ogTitles[lang]);
+        if (ogDesc) ogDesc.setAttribute('content', ogDescriptions[lang]);
+        if (updateUrl && window.history && history.replaceState) {
+          var url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      setLang(params.get('lang') === 'en' ? 'en' : 'ko', false);
+
+      window.addEventListener('popstate', function () {
+        var p = new URLSearchParams(window.location.search);
+        setLang(p.get('lang') === 'en' ? 'en' : 'ko', false);
+      });
+    })();
+  </script>
+</body>
+</html>
